@@ -1,0 +1,99 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% 编译：./build-course-report.sh
+% 字体依照 Word 的批注要求；双栏、页边距、浮动体和数学样式依照 acmart。
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{styles/course-report}
+
+% ===== 填写区：题目、三位作者姓名及单位 =====
+\title[数据挖掘导论课程报告]{数据挖掘导论课程报告}
+\author{张三}
+\affiliation{%
+  \institution{ZY2506xxx}
+  \city{计算机学院}
+}
+\author{李四}
+\affiliation{%
+  \institution{ZY2506xxx}
+  \city{计算机学院}
+}
+\author{王五}
+\affiliation{%
+  \institution{ZY2506xxx}
+  \city{计算机学院}
+}
+\renewcommand{\shortauthors}{张三、李四、王五}
+
+% acmart 默认要求每处 affiliation 写 \country；本模板作者区只显示学号与院系，
+% 因此关闭该校验（不影响其他排版）。
+\makeatletter
+\def\@ACM@checkaffil{}%
+\makeatother
+
+\begin{abstract}
+本报告为数据挖掘导论课程大作业报告，完成四个必做任务，并在此基础上选做一个拓展任务。
+四个必做任务依次涉及聚类、异常检测、时间序列预测与无监督判断，每个任务独立成章，
+按问题描述与定义、数据处理、方法设计、实验结果分析四部分组织。
+在此概述各任务的数据规模、所采用的方法与主要量化结果，并给出拓展任务的核心结论。
+
+\noindent\textbf{关键词}\quad 数据挖掘；聚类；异常检测；时间序列预测；无监督学习
+
+\par\medskip
+{\normalfont\zihao{5}\noindent\textbf{Abstract}\quad
+This report presents the course project of Introduction to Data Mining. It covers four
+required tasks and one selected extension task. The four required tasks concern clustering,
+anomaly detection, time-series forecasting, and unsupervised decision making, respectively.
+Each task forms an independent chapter, organized as problem description and definition,
+data processing, method, and analysis of experimental results. Summarize the data, the
+methods, and the quantitative results of each task here.
+\par\noindent\raggedright\textbf{Key words}\quad data mining; clustering; anomaly detection;
+time-series forecasting; unsupervised learning\par}
+\end{abstract}
+
+\begin{document}
+\maketitle
+\section{引言}
+\label{sec:intro}
+% 概述四项必做任务与所选拓展题的研究目标、数据来源和共用实验环境。
+% 在此综述相关工作，引用格式示例见下句。定稿时请替换为实际引用。
+例如，图数据中的异常检测方法可参见综述\cite{akoglu2015}。
+
+\input{tasks/task1-clustering/report}
+\input{tasks/task2-image-anomaly/report}
+\input{tasks/task3-forecasting/report}
+\input{tasks/task4-thyroid/report}
+\input{tasks/extension/report}
+
+\FloatBarrier
+\section{总结与展望}
+\label{sec:conclusion}
+汇总各项任务的主要发现、局限与改进方向。
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bib/course-report-references,%
+tasks/task1-clustering/references,%
+tasks/task2-image-anomaly/references,%
+tasks/task3-forecasting/references,%
+tasks/task4-thyroid/references,%
+tasks/extension/references}
+
+\appendix
+\section{小组分工}
+\label{app:division}
+\begin{center}
+\captionof{table}{小组成员及分工}
+\label{tab:division}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llp{3.4cm}c}
+  \toprule
+  姓名 & 学号 & 负责内容 & 工作量占比\\
+  \midrule
+  张三 & ZY2506xxx & 任务一、任务二 & 40\%\\
+  李四 & ZY2506xxx & 任务三 & 30\%\\
+  王五 & ZY2506xxx & 任务四、拓展任务 & 30\%\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+表中工作量占比之和为 100\%，可按实际情况调整成员与分工内容。
+\end{document}

@@ -1,0 +1,24 @@
+% !TeX root = ../../main.tex
+\section{任务三：时间序列预测}
+\label{sec:task3}
+
+\subsection{问题的形式化描述}
+\label{sec:task3-problem}
+% 定义输入窗口与预测目标。使用连续 12 个时间点（过去两小时）的全部 21 项指标，预测下一时间点的二氧化碳浓度（ppm）。
+记 $\vect{x}_t\in\mathbb{R}^{21}$ 为时刻 $t$ 的气象指标，$y_t$ 为该时刻的二氧化碳浓度。预测目标为
+\begin{equation}
+  \hat{y}_{t+1}=f(\vect{x}_{t-11},\ldots,\vect{x}_{t}).
+  \label{eq:task3-forecast}
+\end{equation}
+
+\subsection{数据预处理与训练测试划分}
+\label{sec:task3-preprocess}
+说明 weather.csv 的时间划分、标准化和滑动窗口构造方式，注明标准化参数的估计范围。
+
+\subsection{预测模型与设计思路}
+\label{sec:task3-method}
+说明回归模型如何接收一个时间窗口并输出单步预测值，给出训练目标与参数。
+
+\subsection{预测效果评估}
+\label{sec:task3-result}
+填写测试集误差指标，结合预测曲线分析哪些时段偏差较大。

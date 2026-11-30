@@ -1,0 +1,16 @@
+# Generated LaTeX documents and temporary build files
+/build-course-report/
+/course-report.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store

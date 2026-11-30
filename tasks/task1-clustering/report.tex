@@ -1,0 +1,128 @@
+% !TeX root = ../../main.tex
+\section{任务一：图像无监督聚类}
+\label{sec:task1}
+
+\subsection{问题的形式化描述}
+\label{sec:task1-problem}
+本任务研究工业物体与表面纹理图像的无监督聚类。Cluster 数据集包含 600 张 PNG 图像，分别来自瓶子（bottle）、电缆（cable）、皮革（leather）、药片（pill）、瓷砖（tile）和晶体管（transistor）六类，每类 100 张。图~\ref{fig:task1-samples} 展示按文件名排序后各类别的首张图像。瓶子、电缆和药片具有明显轮廓，皮革和瓷砖以局部纹理为主要特征，因此同时考察颜色、纹理、梯度及预训练视觉表示。
+
+设图像集合为 $\mathcal{X}=\{x_i\}_{i=1}^{600}$，特征提取器将图像映射为 $\vect{z}_i=f(x_i)\in\mathbb{R}^{d}$。聚类输出为 $c_i\in\{0,1,\ldots,5\}$，目标是在特征空间内形成簇内相似、簇间可分的六个分组。簇数 $k=6$ 来自题目先验，每簇大小由算法计算。
+
+全部图像按照文件名排序后输入，特征矩阵第 $i$ 行、预测簇编号 $c_i$ 和图片文件名保持对应。真实类别 $y_i$ 从标注文件按文件名读取，仅在聚类拟合结束后参与评估。本数据集提供一批图像及对应标签，未单独划分测试集，实验结果评价给定 600 张图像上的聚类划分。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{tasks/task1-clustering/figures/dataset_samples.pdf}
+  \caption{六类图像示例。各类别按文件名选取首张样本，图内标出类别及文件名。}
+  \label{fig:task1-samples}
+  \Description{三列两行的图像网格，展示瓶子、电缆、皮革、药片、瓷砖和晶体管。}
+\end{figure}
+
+\subsection{图像特征处理}
+\label{sec:task1-feature}
+\subsubsection{方案 A：传统特征融合}
+将图像统一转换为 RGB，以双线性插值缩放至 $224\times224$，随后计算以下三类特征。
+
+\textbf{颜色特征。} 将 RGB 转换为 HSV，对色相、饱和度和明度分别在 $[0,1]$ 范围统计 16 桶直方图，按通道拼接为 48 维向量，描述全图颜色分布。
+
+\textbf{纹理特征。} 将缩放后的图像转换为 8 位灰度图，计算邻点数 $P=8$、半径 $R=1$ 的 uniform LBP。逐像素编码属于 $0$ 至 $9$，将编码计数为 10 维直方图，用于描述局部灰度变化模式。
+
+\textbf{梯度特征。} 在灰度图上计算 HOG，使用 9 个梯度方向、$16\times16$ 像素单元和 $2\times2$ 单元块，并以 L2-Hys 进行块内归一化。每轴有 14 个单元、13 个滑动块，最终维度为 $13\times13\times2\times2\times9=6084$。LBP 与 HOG 的实现采用 scikit-image~\cite{task1-skimage-feature}。
+
+对上述三个完整特征块分别执行 L2 归一化，零向量保留为零，再按 HSV、LBP、HOG 顺序拼接，得到 $d=48+10+6084=6142$ 维向量。HOG 的局部块归一化之外，再归一化完整 HOG 向量，使三类非零特征块以相同范数参与距离计算。特征存储类型为 float32，直接用于聚类。
+
+\subsubsection{方案 B、C：冻结的 ResNet-18 表示}
+使用 TorchVision 的 ResNet-18 模型及 ImageNet 预训练权重 \texttt{IMAGENET1K\_V1}。按权重对应的预处理，将 RGB 图像的短边缩放至 256 像素，中心裁剪到 $224\times224$，将像素转换为 $[0,1]$ 浮点数，并按各通道均值 $(0.485,0.456,0.406)$、标准差 $(0.229,0.224,0.225)$ 标准化~\cite{task1-resnet18}。
+
+冻结模型参数并设置评估模式，在关闭梯度计算的推理模式下前向传播。将最终分类层替换为恒等映射，读取全局平均池化后的 512 维表示，再逐图 L2 归一化。每批处理 32 张图像，得到 $600\times512$ 的特征矩阵。该模型利用外部 ImageNet 预训练知识，在当前数据集上用冻结表示进行无监督聚类。
+
+B、C 共用特征缓存，通过有序文件名、图像内容哈希、特征提取代码与依赖版本校验输入，输入变化时重新计算，以固定比较条件并减少重复推理。
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{tasks/task1-clustering/figures/cluster_counts.pdf}
+  \caption{三个方案的簇与真实类别计数。横轴为真实类别，纵轴为原始簇编号，格内数字为样本数，trans. 表示 transistor。非对角位置的 100 源于簇编号任意性，各方案均恢复六类分组。}
+  \label{fig:task1-counts}
+  \Description{三幅六乘六计数矩阵，各行各列只有一个格为100，其余为0，三种算法的簇编号不同但划分相同。}
+\end{figure*}
+
+\subsection{聚类算法与选择依据}
+\label{sec:task1-method}
+\subsubsection{方案 A、B：K-Means}
+使用欧氏距离与 K-Means++ 初始化，通过样本分配和中心更新，降低簇内平方和
+\begin{equation}
+  \min_{\{c_i\},\{\vect{\mu}_j\}}
+  \sum_{i=1}^{600}\|\vect{z}_i-\vect{\mu}_{c_i}\|_2^2.
+  \label{eq:task1-kmeans}
+\end{equation}
+其中 $\vect{\mu}_j$ 为第 $j$ 个簇的中心。题目给定类别数，K-Means 的参数少、计算方便，适合作为基线。A、B 使用相同算法设置，以比较两套图像表示流程。
+
+随机种子固定为 $\{0,1,2,3,42\}$，每个种子执行 10 次初始化，分别报告五次运行的指标。用于展示的代表性运行按簇内平方和最小选出，该选择在读取真实标签之前完成。本次 A、B 的代表性运行均为种子 0。
+
+\subsubsection{方案 C：Ward 层次聚类}
+在 B 的 512 维特征上，以每个样本为初始簇，逐步合并使簇内平方和增加最小的两个簇。对簇 $U,V$，Ward 合并代价为
+\begin{equation}
+  \Delta(U,V)=\frac{|U||V|}{|U|+|V|}
+  \|\vect{\mu}_{U}-\vect{\mu}_{V}\|_2^2.
+  \label{eq:task1-ward}
+\end{equation}
+设置 \texttt{linkage=ward}、欧氏距离和六个簇，固定样本顺序进行一次拟合~\cite{task1-ward}。该方法无需随机中心初始化，适合本次 600 个样本的规模。B 与 C 的对照保持图像特征一致，考察改变聚类算法对划分与计算成本的影响。
+
+\subsubsection{实验实现与复现设置}
+实验在 Windows 64 位 CPU 和 Python 3.13.18 下运行，使用 NumPy 2.1.3、scikit-image 0.25.0、scikit-learn 1.6.1、PyTorch 2.9.1+cpu 和 TorchVision 0.24.1+cpu。本文依据 2026 年 11 月 9 日保存的实测结果，核对逐图簇编号、类别计数表与指标文件。三个方案共用评估流程。
+
+\subsection{聚类效果评估}
+\label{sec:task1-result}
+\subsubsection{评价指标}
+采用调整兰德指数（ARI）和归一化互信息（NMI）作为外部指标，比较预测分组与真实类别。ARI 对样本对的同簇关系进行随机一致性校正，NMI 使用互信息衡量两种划分共享的信息。本实验使用 scikit-learn 默认的算术平均熵归一化，即 $2I(Y;C)/(H(Y)+H(C))$。两项指标均不受簇编号置换影响，取值为 1 表示两种划分完全一致~\cite{task1-clustering-evaluation}。
+
+内部指标使用欧氏距离轮廓系数。记 $a_i$ 为样本到本簇其他样本的平均距离，$b_i$ 为到其他各簇的平均距离中的最小值，则
+\begin{equation}
+  s_i=\frac{b_i-a_i}{\max(a_i,b_i)},\qquad
+  S=\frac{1}{600}\sum_{i=1}^{600}s_i.
+  \label{eq:task1-silhouette}
+\end{equation}
+$S$ 越大表示当前特征空间中的簇更紧凑、分离更明显。A、B 的表示与预处理不同，轮廓系数应结合各自的距离结构解读。B、C 使用相同特征，可以直接对比该指标。
+
+\subsubsection{定量结果与类别组成}
+表~\ref{tab:task1-results} 汇总三种方法的结果。A、B 五个随机种子的各项指标均相同，标准差为 0。C 的指标来自一次固定划分。三个方案均得到六个 100 张图像的簇，ARI 与 NMI 均为 1.0000。
+
+\begin{table}[tb]
+  \caption{600 张图像上的聚类指标}
+  \label{tab:task1-results}
+  \centering
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    方案 & 维度 & ARI & NMI & 轮廓系数\\
+    \midrule
+    A & 6142 & 1.0000 & 1.0000 & 0.6472\\
+    B & 512  & 1.0000 & 1.0000 & 0.6783\\
+    C & 512  & 1.0000 & 1.0000 & 0.6783\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+图~\ref{fig:task1-counts} 用原始簇编号展示各簇的真实类别组成，每行合计 100。虽然不同算法分配的编号不同，但每行恰有一个类别计数为 100，其余均为 0，未观察到跨类别混簇。将三个方案的逐图划分两两比较，A--B、A--C、B--C 的 ARI 都为 1.0000，证明其样本分组完全相同。
+
+从样例观察，药片的黑色背景与白色椭圆轮廓、瓶子的圆形结构、电缆的蓝色截面以及皮革与瓷砖的纹理存在差异，这可能解释传统特征已能区分这批样本。由于尚未开展单特征消融，本实验无法将效果分别归因于 HSV、LBP 或 HOG。B 在 512 维表示上达到相同的类别一致性，维度较 A 减少约 91.7\%，表明预训练表示在本数据上具有更紧凑的表达。B 的较高轮廓系数并未带来 ARI、NMI 的进一步提升，这两项指标已经达到上限。
+
+\subsubsection{效率与复用分析}
+在同一份 ResNet 特征矩阵上，将聚类计算限制为单线程。预热两条计算路径后，交替执行 B 的五种子流程和 C 的一次 Ward 拟合，重复五次并取中位数。图~\ref{fig:task1-timing} 展示原始重复计时与中位数。B 耗时中位数为 540.3 毫秒，C 为 64.4 毫秒，C 约为 B 流程的 11.9\%。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{tasks/task1-clustering/figures/fit_timing.pdf}
+  \caption{同一份 512 维特征上的拟合耗时。柱高为五次计时中位数，黑点为每次测量。B 每次包含五个种子、每个种子十次初始化，C 每次包含一次 Ward 拟合。}
+  \label{fig:task1-timing}
+  \Description{B的耗时中位数为540.3毫秒，C为64.4毫秒，图中分别显示五次重复测量。}
+\end{figure}
+
+该计时仅覆盖拟合，因拟合次数不同，不能据此推断 Ward 相对单次 K-Means 的普遍速度优势。B、C 共享缓存以复用 ResNet 推理结果。本次 C 的图像校验和缓存读取合计 0.655 秒，耗时受本机负载影响。
+
+\subsubsection{结论与适用范围}
+三个方案恢复了相同的六类划分。A 流程简单，适合作为传统基线；B 提供紧凑的预训练表示，适合作为特征对照；C 在同一表示上省去随机初始化，适合作为本次小规模聚类的主展示方案。
+
+当前数据的外观与背景较规整，且指标针对参与聚类的同一批样本。跨拍摄条件、新样本和未知类别数情形需额外验证。后续可做单特征消融、图像扰动及独立样本实验，并在更大规模上测量 Ward 的时间与内存成本。
+
+\FloatBarrier
