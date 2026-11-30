@@ -1,0 +1,23 @@
+{
+  "count": 50,
+  "threshold": 0.5461935997009277,
+  "auroc": 0.9974999999999999,
+  "average_precision": 0.9909090909090909,
+  "accuracy": 0.98,
+  "precision": 0.9090909090909091,
+  "recall": 1.0,
+  "f1": 0.9523809523809523,
+  "confusion_matrix": [
+    [
+      39,
+      1
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "val_loss": 0.14399369521765037,
+  "best_epoch": 15,
+  "selection_rule": "auroc_then_val_loss"
+}

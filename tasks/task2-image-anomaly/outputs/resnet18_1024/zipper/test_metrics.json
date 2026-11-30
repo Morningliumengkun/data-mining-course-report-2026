@@ -1,0 +1,21 @@
+{
+  "count": 47,
+  "threshold": 0.05644402652978897,
+  "auroc": 1.0,
+  "average_precision": 1.0,
+  "accuracy": 0.9787234042553191,
+  "precision": 0.9375,
+  "recall": 1.0,
+  "f1": 0.967741935483871,
+  "confusion_matrix": [
+    [
+      31,
+      1
+    ],
+    [
+      0,
+      15
+    ]
+  ],
+  "best_epoch": 16
+}
