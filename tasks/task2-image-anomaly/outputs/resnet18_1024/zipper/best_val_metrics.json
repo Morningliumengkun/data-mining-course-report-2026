@@ -1,0 +1,20 @@
+{
+  "count": 50,
+  "threshold": 0.05644402652978897,
+  "auroc": 1.0,
+  "average_precision": 0.9999999999999999,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "confusion_matrix": [
+    [
+      40,
+      0
+    ],
+    [
+      0,
+      10
+    ]
+  ]
+}

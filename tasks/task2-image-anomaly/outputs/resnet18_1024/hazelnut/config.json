@@ -1,0 +1,14 @@
+{
+  "category": "hazelnut",
+  "size": 1024,
+  "seed": 42,
+  "head_epochs": 5,
+  "finetune_epochs": 20,
+  "patience": 5,
+  "head_lr": 0.001,
+  "finetune_head_lr": 0.0001,
+  "backbone_lr": 1e-05,
+  "weight_decay": 0.0001,
+  "amp": true,
+  "initial_weights": "IMAGENET1K_V1"
+}

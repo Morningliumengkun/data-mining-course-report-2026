@@ -1,0 +1,114 @@
+[
+  {
+    "epoch": 1,
+    "stage": "head",
+    "train_loss": 1.2965746343135833,
+    "val_loss": 1.0703047966957093,
+    "val_auroc": 0.8600000000000001
+  },
+  {
+    "epoch": 2,
+    "stage": "head",
+    "train_loss": 1.0955716913938522,
+    "val_loss": 1.0849710655212403,
+    "val_auroc": 0.88
+  },
+  {
+    "epoch": 3,
+    "stage": "head",
+    "train_loss": 1.028795877099037,
+    "val_loss": 0.978323163986206,
+    "val_auroc": 0.9125
+  },
+  {
+    "epoch": 4,
+    "stage": "head",
+    "train_loss": 0.9675033032894135,
+    "val_loss": 0.9771870136260986,
+    "val_auroc": 0.9175000000000001
+  },
+  {
+    "epoch": 5,
+    "stage": "head",
+    "train_loss": 0.9549571838974953,
+    "val_loss": 0.8988327407836914,
+    "val_auroc": 0.915
+  },
+  {
+    "epoch": 6,
+    "stage": "finetune",
+    "train_loss": 0.871411711871624,
+    "val_loss": 0.9110571074485779,
+    "val_auroc": 0.95
+  },
+  {
+    "epoch": 7,
+    "stage": "finetune",
+    "train_loss": 0.6982265213131904,
+    "val_loss": 1.0797594833374022,
+    "val_auroc": 0.9675
+  },
+  {
+    "epoch": 8,
+    "stage": "finetune",
+    "train_loss": 0.407517858967185,
+    "val_loss": 0.4469950640201569,
+    "val_auroc": 0.9675
+  },
+  {
+    "epoch": 9,
+    "stage": "finetune",
+    "train_loss": 0.2755973117891699,
+    "val_loss": 0.3444718623161316,
+    "val_auroc": 0.9924999999999999
+  },
+  {
+    "epoch": 10,
+    "stage": "finetune",
+    "train_loss": 0.1654291914589703,
+    "val_loss": 0.4691034770011902,
+    "val_auroc": 0.9925
+  },
+  {
+    "epoch": 11,
+    "stage": "finetune",
+    "train_loss": 0.12738368693739177,
+    "val_loss": 0.2038262614607811,
+    "val_auroc": 0.9974999999999999
+  },
+  {
+    "epoch": 12,
+    "stage": "finetune",
+    "train_loss": 0.07363827656721696,
+    "val_loss": 0.4589928936958313,
+    "val_auroc": 0.9975
+  },
+  {
+    "epoch": 13,
+    "stage": "finetune",
+    "train_loss": 0.04568602682091296,
+    "val_loss": 0.32741709917783735,
+    "val_auroc": 0.9974999999999999
+  },
+  {
+    "epoch": 14,
+    "stage": "finetune",
+    "train_loss": 0.05223068573512137,
+    "val_loss": 0.2848347070813179,
+    "val_auroc": 0.9974999999999999
+  },
+  {
+    "epoch": 15,
+    "stage": "finetune",
+    "train_loss": 0.026877716772578424,
+    "val_loss": 0.14399369521765037,
+    "val_auroc": 0.9974999999999999
+  },
+  {
+    "epoch": 16,
+    "stage": "finetune",
+    "train_loss": 0.023653170429410862,
+    "val_loss": 0.20010779974982143,
+    "val_auroc": 0.9974999999999999
+  }
+]
