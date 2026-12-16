@@ -35,7 +35,7 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
 
-def prepare(path):
+def prepare(path, scaler_fit_rows=None):
     raw = pd.read_csv(path)
     features = raw.columns.drop("date").tolist()
     assert len(features) == 21 and TARGET in features
@@ -52,7 +52,10 @@ def prepare(path):
     train_end, val_end = int(n * .70), int(n * .85)
     # Only past observations fill missing inputs. Targets always remain observed.
     filled = values.ffill()
-    scaler = StandardScaler().fit(filled.iloc[:train_end])
+    fit_end = train_end if scaler_fit_rows is None else scaler_fit_rows
+    if not 12 < fit_end <= train_end:
+        raise ValueError("Scaling must be fitted within the training period")
+    scaler = StandardScaler().fit(filled.iloc[:fit_end])
     scaled = scaler.transform(filled).astype(np.float32)
     ids = np.arange(12, n)
     gaps = df.date.diff().ne(pd.Timedelta(minutes=10)).to_numpy()
@@ -78,7 +81,7 @@ def prepare(path):
         "excluded_windows_noncontiguous": int((~contiguous).sum()),
         "excluded_targets_missing": int((~valid_target).sum()),
         "excluded_windows_nonfinite_input": int((~finite_input).sum()),
-        "scaler_fit_rows": train_end,
+        "scaler_fit_rows": fit_end,
         "splits": {name: {"samples": int(mask.sum()),
                     "first_target": str(df.date.iloc[target_ids[mask][0]]),
                     "last_target": str(df.date.iloc[target_ids[mask][-1]])}

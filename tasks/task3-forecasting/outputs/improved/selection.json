@@ -1,0 +1,18 @@
+{
+  "selected": {
+    "name": "HGB_engineered_15",
+    "features": "engineered",
+    "target": "delta",
+    "leaves": 15
+  },
+  "pooled_validation": {
+    "model": "HGB_engineered_15",
+    "MAE_ppm": 1.263849987644476,
+    "RMSE_ppm": 2.374093880789869,
+    "R2": 0.9809547702526323,
+    "bias_ppm": -0.13849557885865751,
+    "fold_RMSE_min": 1.6275333583456804,
+    "fold_RMSE_max": 2.6288319653951318
+  },
+  "selection_completed_before_test_metrics": true
+}
