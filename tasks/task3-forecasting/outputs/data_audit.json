@@ -1,0 +1,82 @@
+{
+  "sha256": "90728eb9d1be1070f4a35f39bdb38ab4dabf45eacaefbf28556eb2774193c6cb",
+  "raw_rows": 26200,
+  "unique_rows": 26199,
+  "duplicates_removed": 1,
+  "features": [
+    "p (mbar)",
+    "T (degC)",
+    "Tpot (K)",
+    "Tdew (degC)",
+    "rh (%)",
+    "VPmax (mbar)",
+    "VPact (mbar)",
+    "VPdef (mbar)",
+    "sh (g/kg)",
+    "H2OC (mmol/mol)",
+    "rho (g/m**3)",
+    "wv (m/s)",
+    "max. wv (m/s)",
+    "wd (deg)",
+    "rain (mm)",
+    "raining (s)",
+    "SWDR (W/m²)",
+    "PAR (µmol/m²/s)",
+    "max. PAR (µmol/m²/s)",
+    "Tlog (degC)",
+    "CO2 (ppm)"
+  ],
+  "missing_after_sentinel_replacement": {
+    "p (mbar)": 0,
+    "T (degC)": 0,
+    "Tpot (K)": 0,
+    "Tdew (degC)": 0,
+    "rh (%)": 0,
+    "VPmax (mbar)": 0,
+    "VPact (mbar)": 0,
+    "VPdef (mbar)": 0,
+    "sh (g/kg)": 0,
+    "H2OC (mmol/mol)": 0,
+    "rho (g/m**3)": 0,
+    "wv (m/s)": 1,
+    "max. wv (m/s)": 0,
+    "wd (deg)": 0,
+    "rain (mm)": 0,
+    "raining (s)": 0,
+    "SWDR (W/m²)": 0,
+    "PAR (µmol/m²/s)": 0,
+    "max. PAR (µmol/m²/s)": 10,
+    "Tlog (degC)": 0,
+    "CO2 (ppm)": 34
+  },
+  "gap_timestamps": [
+    "2020-05-29 11:10:00"
+  ],
+  "window": 12,
+  "horizon_minutes": 10,
+  "split_row_boundaries": [
+    18339,
+    22269
+  ],
+  "excluded_windows_noncontiguous": 12,
+  "excluded_targets_missing": 34,
+  "excluded_windows_nonfinite_input": 0,
+  "scaler_fit_rows": 18339,
+  "splits": {
+    "train": {
+      "samples": 18293,
+      "first_target": "2020-01-01 02:10:00",
+      "last_target": "2020-05-07 08:30:00"
+    },
+    "val": {
+      "samples": 3918,
+      "first_target": "2020-05-07 08:40:00",
+      "last_target": "2020-06-03 17:00:00"
+    },
+    "test": {
+      "samples": 3930,
+      "first_target": "2020-06-03 17:10:00",
+      "last_target": "2020-07-01 00:00:00"
+    }
+  }
+}
