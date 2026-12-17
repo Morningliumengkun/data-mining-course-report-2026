@@ -1,0 +1,43 @@
+{
+  "primary": {
+    "model": "KNN_multiscale",
+    "alpha": 0.05,
+    "score_threshold_strictly_greater": 2.2731579423437913,
+    "fit_calibration_seconds": 0.009758800035342574,
+    "ROC_AUC": 0.9777226290884268,
+    "AP": 0.8105643376311281,
+    "precision": 0.46596858638743455,
+    "recall": 0.9468085106382979,
+    "F1": 0.624561403508772,
+    "specificity": 0.9445350734094616,
+    "balanced_accuracy": 0.9456717920238797,
+    "TN": 1737,
+    "FP": 102,
+    "FN": 5,
+    "TP": 89
+  },
+  "stratified_bootstrap_95_intervals": {
+    "ROC_AUC": [
+      0.956973898858075,
+      0.9914403352886051
+    ],
+    "AP": [
+      0.7424098478392174,
+      0.879338793073945
+    ],
+    "recall": [
+      0.8936170212765957,
+      0.9893617021276596
+    ],
+    "specificity": [
+      0.9342033713974986,
+      0.9548667754214247
+    ],
+    "F1": [
+      0.5799827586206896,
+      0.6716431990988454
+    ]
+  },
+  "interval_scope": "Fixed trained model, empirical test distribution; excludes model-training and calibration uncertainty",
+  "positive_prevalence_AP_baseline": 0.04862907397827212
+}

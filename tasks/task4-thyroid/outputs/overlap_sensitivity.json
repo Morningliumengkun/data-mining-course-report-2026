@@ -1,0 +1,20 @@
+{
+  "policy": "Post-evaluation diagnostic only; same fitted models and thresholds, no tuning",
+  "overlap_rows": 56,
+  "overlap_disease_rows": 0,
+  "remaining_rows": 1877,
+  "remaining_disease_rows": 94,
+  "primary_excluding_train_matches": {
+    "ROC_AUC": 0.9770289137361129,
+    "AP": 0.8105646794168219,
+    "precision": 0.46596858638743455,
+    "recall": 0.9468085106382979,
+    "F1": 0.624561403508772,
+    "specificity": 0.9427930454290522,
+    "balanced_accuracy": 0.944800778033675,
+    "TN": 1681,
+    "FP": 102,
+    "FN": 5,
+    "TP": 89
+  }
+}

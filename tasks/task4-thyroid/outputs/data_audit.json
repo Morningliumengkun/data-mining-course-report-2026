@@ -1,0 +1,38 @@
+{
+  "train_sha256": "dc037635fd43626fa57618b5c5635e86515d5647d5e22a943316d58dc9edf22e",
+  "train_shape": [
+    1839,
+    6
+  ],
+  "missing_train": {
+    "feature_1": 0,
+    "feature_2": 0,
+    "feature_3": 0,
+    "feature_4": 0,
+    "feature_5": 0,
+    "feature_6": 0
+  },
+  "duplicate_train_rows": 57,
+  "constant_features": [],
+  "train_skewness": {
+    "feature_1": -0.22325378446636707,
+    "feature_2": 8.224899336484622,
+    "feature_3": 2.653741841583632,
+    "feature_4": 2.0054619621699716,
+    "feature_5": 1.2598839146418424,
+    "feature_6": 3.9776989092771413
+  },
+  "max_abs_offdiagonal_correlation": 0.7341150519432733,
+  "calibration_rows_matching_fit_features": 15,
+  "test_sha256": "972162af660371d083f96e0084fb0f1d67d94aa49387725f2aaacb9b84349db3",
+  "test_shape": [
+    1933,
+    7
+  ],
+  "test_class_counts": {
+    "0.0": 1839,
+    "1.0": 94
+  },
+  "duplicate_test_feature_rows": 23,
+  "train_test_exact_feature_overlap": 56
+}
