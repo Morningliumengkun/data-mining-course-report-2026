@@ -1,0 +1,67 @@
+{
+  "selected": "HGB_engineered_15",
+  "validation": {
+    "MAE_ppm": 1.4284441673726953,
+    "RMSE_ppm": 2.6288319653951318,
+    "R2": 0.9807218315451804,
+    "bias_ppm": -0.08441478403665369
+  },
+  "test": {
+    "MAE_ppm": 1.8295841881296648,
+    "RMSE_ppm": 3.3158971460827558,
+    "R2": 0.9804475807259686,
+    "bias_ppm": -0.18331338271424671
+  },
+  "test_persistence": {
+    "MAE_ppm": 1.950737913486005,
+    "RMSE_ppm": 3.5079219688357104,
+    "R2": 0.9781174339474595,
+    "bias_ppm": -0.001933842239185742
+  },
+  "bootstrap": {
+    "unit": "calendar-day blocks",
+    "days": 29,
+    "replicates": 2000,
+    "seed": 2026,
+    "RMSE_difference_selected_minus_baseline_ppm": -0.19202482275295463,
+    "percentile_95_interval_ppm": [
+      -0.2581495584391617,
+      -0.11700465479418978
+    ],
+    "interpretation": "Descriptive uncertainty conditional on this observed test period; not an untouched confirmation set."
+  },
+  "total_seconds": 98.02670930000022,
+  "large_change_threshold_ppm": 2.400000000000034,
+  "test_groups": {
+    "large_change": {
+      "samples": 928,
+      "selected": {
+        "MAE_ppm": 5.340681595772091,
+        "RMSE_ppm": 6.562795088629644,
+        "R2": 0.923115804587699,
+        "bias_ppm": -0.564884415638241
+      },
+      "persistence": {
+        "MAE_ppm": 5.904633620689657,
+        "RMSE_ppm": 7.017368385066025,
+        "R2": 0.9120961418541903,
+        "bias_ppm": 0.011099137931034005
+      }
+    },
+    "ordinary": {
+      "samples": 3002,
+      "selected": {
+        "MAE_ppm": 0.7442083072861702,
+        "RMSE_ppm": 1.0391750465136103,
+        "R2": 0.9969647104565422,
+        "bias_ppm": -0.0653593791987681
+      },
+      "persistence": {
+        "MAE_ppm": 0.7284810126582274,
+        "RMSE_ppm": 0.9418025299019851,
+        "R2": 0.9975068844236807,
+        "bias_ppm": -0.005962691538973859
+      }
+    }
+  }
+}

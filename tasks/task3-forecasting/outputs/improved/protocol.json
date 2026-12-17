@@ -1,0 +1,85 @@
+{
+  "candidates": [
+    {
+      "name": "Persistence",
+      "features": "none",
+      "target": "delta"
+    },
+    {
+      "name": "HGB_raw_delta",
+      "features": "raw",
+      "target": "delta",
+      "leaves": 15
+    },
+    {
+      "name": "HGB_raw_direct",
+      "features": "raw",
+      "target": "direct",
+      "leaves": 15
+    },
+    {
+      "name": "HGB_CO2_only",
+      "features": "co2",
+      "target": "delta",
+      "leaves": 15
+    },
+    {
+      "name": "HGB_last_only",
+      "features": "last",
+      "target": "delta",
+      "leaves": 15
+    },
+    {
+      "name": "HGB_engineered_7",
+      "features": "engineered",
+      "target": "delta",
+      "leaves": 7
+    },
+    {
+      "name": "HGB_engineered_15",
+      "features": "engineered",
+      "target": "delta",
+      "leaves": 15
+    },
+    {
+      "name": "HGB_engineered_31",
+      "features": "engineered",
+      "target": "delta",
+      "leaves": 31
+    },
+    {
+      "name": "HGB_engineered_long",
+      "features": "engineered",
+      "target": "delta",
+      "leaves": 15,
+      "iterations": 300
+    },
+    {
+      "name": "HGB_engineered_weighted",
+      "features": "engineered",
+      "target": "delta",
+      "leaves": 15,
+      "weighted": true
+    }
+  ],
+  "fold_row_boundaries": [
+    [
+      11789,
+      15719
+    ],
+    [
+      15719,
+      18339
+    ],
+    [
+      18339,
+      22269
+    ]
+  ],
+  "selection": "minimum pooled out-of-fold RMSE; ties resolved by declared candidate order",
+  "test_status": "Original test results were already inspected before this extension. New selection uses only pre-test folds; test is a follow-up comparison, not new independent confirmation.",
+  "final_training": "Original first 70% rows only; no refit on validation.",
+  "feature_scope": "Only original 12 x 21 window, no date features or extra history",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 2026
+}

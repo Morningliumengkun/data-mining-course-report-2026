@@ -1,24 +1,204 @@
 % !TeX root = ../../main.tex
 \section{任务三：时间序列预测}
 \label{sec:task3}
-
 \subsection{问题的形式化描述}
 \label{sec:task3-problem}
-% 定义输入窗口与预测目标。使用连续 12 个时间点（过去两小时）的全部 21 项指标，预测下一时间点的二氧化碳浓度（ppm）。
-记 $\vect{x}_t\in\mathbb{R}^{21}$ 为时刻 $t$ 的气象指标，$y_t$ 为该时刻的二氧化碳浓度。预测目标为
+使用德国气象站 Weather 数据，给定过去两小时的全部气象指标，预测下一时间点的二氧化碳浓度。
+设 $\vect{x}_t\in\mathbb{R}^{21}$ 为时刻 $t$ 的观测，包含历史 CO$_2$；$y_t$ 为 CO$_2$ 浓度，单位 ppm。构造
 \begin{equation}
-  \hat{y}_{t+1}=f(\vect{x}_{t-11},\ldots,\vect{x}_{t}).
-  \label{eq:task3-forecast}
+ X_t=[\vect{x}_{t-11},\ldots,\vect{x}_t]\in\mathbb{R}^{12\times21},\quad \hat y_{t+1}=f_\theta(X_t).
+ \label{eq:task3-forecast}
 \end{equation}
+采样间隔为 10 分钟，这是使用 12 点历史的单步回归。日期不作为输入特征。
+测试采用滚动单步设置：每次使用当时已经获得的真实历史观测，不从测试起点递归预测整个测试期。
 
 \subsection{数据预处理与训练测试划分}
 \label{sec:task3-preprocess}
-说明 weather.csv 的时间划分、标准化和滑动窗口构造方式，注明标准化参数的估计范围。
+\paragraph{数据质量与因果填补。}
+原始文件有 26,200 行、21 项数值指标和日期列，范围为 2020 年 1 月 1 日 00:10 至 7 月 1 日 00:00。
+5 月 12 日 06:00 有两条完全相同记录，去重后为 26,199 行。
+数值表面上无空值，但风速、最大 PAR 和 CO$_2$ 分别包含 1、10 和 34 个 \texttt{-9999} 标记，本文视为缺失。
+输入仅向前填充，不使用未来插值；缺失目标直接排除，避免把填补值当作真实标签。
+5 月 29 日 09:30 至 11:10 存在 100 分钟间隔。
+要求输入与目标构成连续 13 个十分钟时间点，剔除跨缺口的 12 个窗口；另有 34 个目标缺失，最终保留 26,141 个有效样本。
+
+\paragraph{时序划分与标准化。}
+按时间排序去重，以原始行的 70\%、85\% 位置（零起始索引 18,339、22,269）为边界，按目标时间划分集合，见表~\ref{tab:task3-split}。
+验证集用于超参数、早停和模型选择，测试集仅作最终评估。
+窗口可读取划分边界之前已发生的历史，不同集合没有相同目标；输入历史的自然重叠符合在线预测条件，不随机切分窗口。
+\begin{table}[t]
+\centering
+\caption{任务三按目标时间划分的数据集}
+\label{tab:task3-split}
+\small
+\begin{tabular}{lrr}
+\toprule
+集合 & 样本数 & 目标时间范围（2020 年）\\
+\midrule
+训练 & 18,293 & 01-01 02:10 至 05-07 08:30\\
+验证 & 3,918 & 05-07 08:40 至 06-03 17:00\\
+测试 & 3,930 & 06-03 17:10 至 07-01 00:00\\
+\bottomrule
+\end{tabular}
+\end{table}
+每项指标按 $z_{t,j}=(x_{t,j}-\mu_j)/\sigma_j$ 标准化，均值与标准差仅由填充后的训练区前 18,339 行估计，再固定应用于验证和测试区。
+CO$_2$ 历史输入也标准化，最终预测和误差均为 ppm。数据指纹、缺失计数、时间边界和样本数保存在 \texttt{outputs/data\_audit.json}。
 
 \subsection{预测模型与设计思路}
 \label{sec:task3-method}
-说明回归模型如何接收一个时间窗口并输出单步预测值，给出训练目标与参数。
+十分钟尺度的浓度具有较强连续性，先设持久性基线 $\hat y_{t+1}=y_t$。学习模型则预测增量
+\begin{equation}
+ d_{t+1}=y_{t+1}-\tilde y_t,\qquad \hat y_{t+1}=\tilde y_t+g_\theta(Z_t),
+\end{equation}
+其中 $\tilde y_t$ 为当前可用的、必要时前向填充的 CO$_2$。此设计将连续性先验与可学习修正结合。所有学习模型使用全部 21 项历史指标，以平方误差为目标。
+
+\paragraph{岭回归。}
+将窗口展平为 252 维向量 $z$，拟合 $g(z)=w^\top z+b$，最小化 $\sum_i(d_i-w^\top z_i-b)^2+\alpha\|w\|_2^2$。
+正则化缓解气象指标及相邻时刻的共线性\cite{task3-hoerl1970}。
+验证 $\alpha\in\{1,10,100,1000\}$，按验证 RMSE 选择 $\alpha=1$。
+
+\paragraph{直方图梯度提升树（HGB）。}
+同样输入 252 维窗口，以加法树模型学习非线性增量关系\cite{task3-friedman2001}。
+固定学习率 0.05、迭代 150 次、叶节点最少 30 样本、$L_2$ 正则系数 10，比较每树最大叶节点数 $\{7,15,31\}$。
+关闭内部随机验证早停，统一使用外部时间验证集，最佳叶节点数为 15。
+
+\paragraph{残差 GRU。}
+单层、隐藏维度 32 的 GRU 编码 $12\times21$ 序列，最后隐状态经线性层输出增量\cite{task3-cho2014}。
+增量除以训练集增量标准差进行缩放。
+采用 Adam，学习率 $10^{-3}$、权重衰减 $10^{-4}$、批大小 256、梯度范数裁剪为 1。
+最多 40 轮，验证 RMSE 连续 6 轮未改善则停止，恢复最佳权重。实际第 14 轮停止，最佳第 8 轮。
+
+固定随机种子 42、CPU 四线程；环境为 Python 3.12.2、NumPy 1.26.4、scikit-learn 1.8.0、PyTorch 2.10.0。
+先完成全部验证比较，再冻结初版模型为 HGB（15 叶节点），不根据测试结果调参，也不合并验证集重训。
 
 \subsection{预测效果评估}
 \label{sec:task3-result}
-填写测试集误差指标，结合预测曲线分析哪些时段偏差较大。
+采用原始 ppm 单位的 MAE、RMSE 与决定系数：
+\begin{align}
+ \mathrm{MAE}&=\frac1n\sum_i|y_i-\hat y_i|,\\
+ \mathrm{RMSE}&=\sqrt{\frac1n\sum_i(y_i-\hat y_i)^2},\\
+ R^2&=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}.
+\end{align}
+MAE 衡量平均偏差，RMSE 对大误差更敏感。表~\ref{tab:task3-results} 对每类模型报告验证最优配置。
+\begin{table}[t]
+\centering
+\caption{评估结果，误差单位 ppm；模型选择依据为验证 RMSE}
+\label{tab:task3-results}
+\small
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{lrrrr}
+\toprule
+模型 & 验证 RMSE & 测试 MAE & 测试 RMSE & 测试 $R^2$\\
+\midrule
+持久性基线 & 2.9138 & 1.9507 & 3.5079 & 0.9781\\
+岭回归 & 2.7640 & 1.9286 & 3.3996 & 0.9794\\
+HGB（15 叶） & \textbf{2.6876} & \textbf{1.8271} & \textbf{3.3306} & \textbf{0.9803}\\
+GRU & 2.6957 & 1.8778 & 3.3861 & 0.9796\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/forecast.png}
+\Description{Observed and predicted CO2 over the test period and its first 288 targets.}
+\caption{HGB 滚动单步预测。上图为完整测试段，下图固定展示最初 288 个目标点，避免按误差挑选片段。}
+\label{fig:task3-forecast}
+\end{figure}
+初版 HGB 相对基线测试 RMSE 降低 5.06\%、MAE 降低 6.34\%，平均有符号误差为 $-0.1405$ ppm，存在轻微低估。
+基线已有较高 $R^2$，说明短期连续性很强，不能单凭高 $R^2$ 夸大模型贡献。
+GRU 与 HGB 的验证 RMSE 差距仅约 0.0081 ppm，当前实验不支持显著性结论。
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/evaluation.png}
+\Description{Test RMSE for four forecasting models and residuals against observed CO2.}
+\caption{各模型测试 RMSE 与 HGB 残差分布。高浓度区和快速变化阶段仍有较大误差。}
+\label{fig:task3-evaluation}
+\end{figure}
+图~\ref{fig:task3-forecast} 显示预测总体跟随浓度，但急升急降附近仍有滞后。
+固定训练集绝对增量第 90 百分位（约 2.4 ppm）作为突变阈值，测试集有 928 个突变点和 3,002 个普通点。
+前者 MAE 为 5.2878 ppm、RMSE 为 6.5831 ppm；后者分别为 0.7573、1.0608 ppm。
+该分组依赖真实目标，仅作事后分析，不参与输入或模型选择。
+测试主要来自 6 月，其 RMSE 为 3.3308 ppm；7 月仅最后一个点，不单独计算该月 $R^2$。
+
+实验局限为单气象站半年数据、一次时间划分和一个随机种子，相邻窗口相关，误差差值不代表统计显著性。
+前向填充可能削弱缺测附近的短时变化，训练到测试也存在季节变化。
+下节补充滚动时间验证与消融；后续仍可重复随机种子、增加缺失标记，并在独立未来测试期检查稳定性。
+代码、全部验证记录、逐点预测与模型权重随任务三目录保存，可从原始数据重跑并复算指标。
+
+\subsection{改进实验：滚动验证与设计消融}
+\label{sec:task3-improvement}
+为检验上述设计并增强实验依据，在初版结果基础上增加固定候选列表的后续实验。
+原测试结果此前已经查看过，因此本节测试比较不是全新独立确认；所有新增选择仅依据测试期之前的数据，未按新增测试分数追加候选。
+
+\paragraph{递增时间验证。}
+以去重后的行数为基准，设置三折训练/验证区间：0--45\%/45--60\%、0--60\%/60--70\%、0--70\%/70--85\%。
+每折重新以该折训练区拟合标准化参数，训练仅见过去数据。
+三折验证目标互不重叠，共 10,468 个；以全部折外预测平方误差汇总后开平方作为选择依据，而非直接平均各折 RMSE。
+最终仍只用原 70\% 训练区拟合，不合并验证区重训。
+
+\paragraph{仅由原窗口派生的特征。}
+保留全部 252 维标准化历史，额外提取每项指标的最近一步差分、最近三步差分、窗口均值、标准差、极差、最小二乘时间斜率，共 $6\times21$ 维。
+斜率为 $\sum_{k=0}^{11}(k-5.5)z_k/\sum_{k=0}^{11}(k-5.5)^2$。
+另将窗口内 12 个风向角各转为正弦和余弦，处理 0 度与 360 度相邻的周期性，共 24 维。
+总计 402 维，未使用额外历史、目标时刻指标或日期特征。
+消融配置保持其余 HGB 参数一致，以隔离窗口、变量和增量设计的作用；另外检验 300 次迭代及训练突变样本两倍权重，阈值只由各折训练数据估计。
+
+\begin{table}[t]
+\centering
+\caption{三折滚动验证消融。汇总 RMSE 为选择依据；单位 ppm}
+\label{tab:task3-ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+配置 & 汇总 RMSE & 各折 RMSE 范围\\
+\midrule
+持久性基线 & 2.5747 & 1.8829--2.9138\\
+原窗口，预测增量 & 2.3987 & 1.6889--2.6876\\
+原窗口，直接预测浓度 & 2.7601 & 1.7815--3.0788\\
+仅 12 点历史 CO$_2$ & 2.5086 & 1.7913--2.7944\\
+仅最后一点全部指标 & 2.4469 & 1.7386--2.7314\\
+派生特征，7 叶 & 2.3804 & 1.6517--2.6551\\
+派生特征，15 叶 & \textbf{2.3741} & 1.6275--2.6288\\
+派生特征，31 叶 & 2.3789 & 1.6280--2.6434\\
+派生特征，300 次迭代 & 2.3831 & 1.6286--2.6268\\
+派生特征，突变加权 & 2.3896 & 1.6233--2.6387\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:task3-ablation} 表明，在本实验的 HGB 设置下，多变量指标优于只用 CO$_2$，完整历史优于只用最后一点，增量预测优于直接预测浓度。
+这些比较分别支持使用全部指标、两小时历史和连续性先验的设计。
+15 叶派生特征模型取得最低汇总验证 RMSE，故作为改进版最终模型。
+它并非每折都最优，首折原窗口模型更好；不能据汇总优势声称所有时间段均受益。
+更多迭代或突变加权未提高汇总验证效果，说明增加复杂度并不必然提升泛化。
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/rolling_ablation.png}
+\Description{Three expanding-window validation folds compare ten predeclared forecasting configurations.}
+\caption{三折验证的配置比较，显示不同时间段的误差变化。}
+\label{fig:task3-rolling}
+\end{figure}
+
+\paragraph{改进版测试效果与不确定性。}
+冻结验证选择后，改进模型在原测试集的 MAE 为 1.8296 ppm、RMSE 为 3.3159 ppm、$R^2=0.9804$，有符号偏差为 $-0.1833$ ppm。
+相对持久性基线 RMSE 降低 5.47\%、MAE 降低 6.21\%；相对初版 HGB，RMSE 降低约 0.44\%，MAE 则略升约 0.14\%。
+因此改善主要体现在平方误差目标，不能称为所有指标全面提升。
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/improved_forecast.png}
+\Description{Observed CO2 and the rolling-validation-selected model over the test period and its first 288 targets.}
+\caption{改进版模型的完整测试段及固定前 288 点预测。}
+\label{fig:task3-improved}
+\end{figure}
+按日进行配对块自助抽样，保持日内误差相关性；对覆盖的 29 个日块有放回抽样 2,000 次，种子 2026。
+改进模型减去基线的 RMSE 差为 $-0.1920$ ppm，百分位 95\% 区间为 $[-0.2581,-0.1170]$ ppm。
+该区间描述当前测试期条件下的波动，不能消除测试曾被查看的局限，也不代表跨季节、跨站点的总体保证。
+
+沿用训练确定的约 2.4 ppm 突变阈值，改进模型在 928 个突变点的 RMSE 为 6.5628 ppm，低于基线 7.0174 ppm；
+在 3,002 个普通点的 RMSE 为 1.0392 ppm，高于基线 0.9418 ppm。
+模型主要通过减小快速变化时的大误差改善总体 RMSE，普通时段仍有额外预测噪声。
+此结论比单独列出高 $R^2$ 更准确地说明模型的收益与代价。
+
+新增实验协议、全部三折逐点预测、消融表、选择结果、最终模型和测试预测保存在 \texttt{outputs/}\allowbreak\texttt{improved/}。
+独立验证脚本复算指标、核验模型推理及时间顺序，并通过未来数据扰动检查；完整报告可由固定脚本重建。
