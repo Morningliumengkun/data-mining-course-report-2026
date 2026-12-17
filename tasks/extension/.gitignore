@@ -1,0 +1,25 @@
+# Local model credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Course package and local runs
+*.zip
+__MACOSX/
+/FinanceQA/*.md
+/FinanceQA/evaluation_only/
+/FinanceQA/evaluation_outputs/
+/FinanceQA/agent_workspace/contracts/
+/FinanceQA/agent_workspace/data/
+/FinanceQA/agent_workspace/prompts/
+/FinanceQA/agent_workspace/train/
+/FinanceQA/agent_workspace/test/
+/FinanceQA/agent_workspace/artifacts/
+/FinanceQA/agent_workspace/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

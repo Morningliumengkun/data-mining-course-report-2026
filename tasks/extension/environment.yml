@@ -1,0 +1,6 @@
+name: finance_qa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - beautifulsoup4=4.13.4
