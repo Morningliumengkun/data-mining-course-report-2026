@@ -85,3 +85,6 @@ latexmk -pdf -outdir=build-course-report tasks/task4-thyroid/task4-preview.tex
 仓库：https://github.com/Morningliumengkun/data-mining-course-report-2026
 
 验证记录（2026-12-17）：完整运行训练与验证脚本；全部九模型分数、p 值、预测及指标复算通过。任务四独立 PDF 共三页，已逐页检查；任务四与小组主报告均编译成功，任务四无溢出版面或未定义引用。原始数据未提交，输出、模型、代码与报告均随仓库保存。
+
+
+报告更新：正文已调整为面向课程评阅的实验叙述，统一分支为 `task3-task4-report`。模型配置及实验输出保持不变，成品 PDF 已重新编译检查。
