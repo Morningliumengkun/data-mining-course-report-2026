@@ -2,13 +2,13 @@
 
 本组完成了四项必做任务，并选做拓展任务二「企业财务问答 Agent 系统」。[课程报告主文件](main.tex) 汇总五项实验及小组分工。[独立代码包](asset.zip) 包含运行脚本、依赖清单和各任务说明。
 
-| 任务 | 代码与运行说明 | 报告与实验结果 |
-|---|---|---|
-| 任务一 · 图像无监督聚类 | [三种聚类方案](asset/task1-clustering/) | [正文](tasks/task1-clustering/report.tex) · [图表](tasks/task1-clustering/figures/) |
-| 任务二 · 图像异常检测 | [ResNet-18 训练与评估](asset/task2-image-anomaly/) | [正文](tasks/task2-image-anomaly/report.tex) · [两轮实验记录](tasks/task2-image-anomaly/outputs/) |
-| 任务三 · 时间序列预测 | [气象预测与滚动验证](asset/task3-forecasting/) | [正文](tasks/task3-forecasting/report.tex) · [最终指标](tasks/task3-forecasting/outputs/improved/metrics.json) |
-| 任务四 · 无监督疾病判断 | [甲状腺异常检测](asset/task4-thyroid/) | [正文](tasks/task4-thyroid/report.tex) · [九种模型对比](tasks/task4-thyroid/outputs/model_comparison.csv) |
-| 拓展任务二 · 企业财务问答 | [FinanceQA Agent](asset/extension/) | [正文](tasks/extension/report.tex) · [评分及调用记录](tasks/extension/results/) |
+| 任务 | 代码位置 |
+|---|---|
+| 任务一 · 图像无监督聚类 | [asset/task1-clustering](https://github.com/Morningliumengkun/data-mining-course-report-2026/tree/main/asset/task1-clustering) |
+| 任务二 · 图像异常检测 | [asset/task2-image-anomaly](https://github.com/Morningliumengkun/data-mining-course-report-2026/tree/main/asset/task2-image-anomaly) |
+| 任务三 · 时间序列预测 | [asset/task3-forecasting](https://github.com/Morningliumengkun/data-mining-course-report-2026/tree/main/asset/task3-forecasting) |
+| 任务四 · 无监督疾病判断 | [asset/task4-thyroid](https://github.com/Morningliumengkun/data-mining-course-report-2026/tree/main/asset/task4-thyroid) |
+| 拓展任务二 · 企业财务问答 | [asset/extension](https://github.com/Morningliumengkun/data-mining-course-report-2026/tree/main/asset/extension) |
 
 ## 复现准备
 
