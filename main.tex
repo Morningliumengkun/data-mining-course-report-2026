@@ -7,22 +7,22 @@
 
 % ===== 填写区：题目、三位作者姓名及单位 =====
 \title[数据挖掘导论课程报告]{数据挖掘导论课程报告}
-\author{张三}
+\author{刘梦琨}
 \affiliation{%
-  \institution{ZY2506xxx}
+  \institution{24231215}
+  \city{沈元学院}
+}
+\author{王雅智}
+\affiliation{%
+  \institution{24231217}
+  \city{沈元学院}
+}
+\author{刘昶}
+\affiliation{%
+  \institution{23373523}
   \city{计算机学院}
 }
-\author{李四}
-\affiliation{%
-  \institution{ZY2506xxx}
-  \city{计算机学院}
-}
-\author{王五}
-\affiliation{%
-  \institution{ZY2506xxx}
-  \city{计算机学院}
-}
-\renewcommand{\shortauthors}{张三、李四、王五}
+\renewcommand{\shortauthors}{刘梦琨、王雅智、刘昶}
 
 % acmart 默认要求每处 affiliation 写 \country；本模板作者区只显示学号与院系，
 % 因此关闭该校验（不影响其他排版）。
@@ -31,33 +31,27 @@
 \makeatother
 
 \begin{abstract}
-本报告为数据挖掘导论课程大作业报告，完成四个必做任务，并在此基础上选做一个拓展任务。
-四个必做任务依次涉及聚类、异常检测、时间序列预测与无监督判断，每个任务独立成章，
-按问题描述与定义、数据处理、方法设计、实验结果分析四部分组织。
-在此概述各任务的数据规模、所采用的方法与主要量化结果，并给出拓展任务的核心结论。
+这是我们小组的《数据挖掘导论》学期作业报告。我们完成了四项必做任务，并选做了拓展任务二“企业财务问答 Agent 系统”。三种图像聚类方案的调整兰德指数均为1。图像缺陷检测中，最终模型检出了榛子和拉链测试集中的全部缺陷图像，共误报9张正常图像。二氧化碳浓度预测的均方根误差为3.3159~ppm。甲状腺异常检测的召回率为 94.68\%，精确率为 46.60\%。财务问答系统在37道训练题中有33道回答被评为“支持”，支持率为 89.19\%。
 
-\noindent\textbf{关键词}\quad 数据挖掘；聚类；异常检测；时间序列预测；无监督学习
+\noindent\textbf{关键词}\quad 图像聚类；异常检测；时间序列预测；财务问答
 
 \par\medskip
 {\normalfont\zihao{5}\noindent\textbf{Abstract}\quad
-This report presents the course project of Introduction to Data Mining. It covers four
-required tasks and one selected extension task. The four required tasks concern clustering,
-anomaly detection, time-series forecasting, and unsupervised decision making, respectively.
-Each task forms an independent chapter, organized as problem description and definition,
-data processing, method, and analysis of experimental results. Summarize the data, the
-methods, and the quantitative results of each task here.
-\par\noindent\raggedright\textbf{Key words}\quad data mining; clustering; anomaly detection;
-time-series forecasting; unsupervised learning\par}
+This report presents our group's semester project for Introduction to Data Mining. We completed all four required tasks and chose Extension Task 2, a financial question answering agent. All three image clustering methods achieved an adjusted Rand index of 1. The final defect detectors identified all defective images in the hazelnut and zipper test sets, with nine false positives in total. The carbon dioxide forecast had a root mean squared error of 3.3159~ppm. Thyroid anomaly detection achieved 94.68\% recall and 46.60\% precision. The evaluator judged that the agent's responses supported the reference answers on 33 of 37 training questions (89.19\%).
+\par\noindent\raggedright\textbf{Key words}\quad image clustering, anomaly detection, time series forecasting, financial question answering\par}
 \end{abstract}
 
 \begin{document}
 \maketitle
+\raggedbottom
+\setlength{\emergencystretch}{3em}
 \section{引言}
 \label{sec:intro}
-% 概述四项必做任务与所选拓展题的研究目标、数据来源和共用实验环境。
-% 在此综述相关工作，引用格式示例见下句。定稿时请替换为实际引用。
-例如，图数据中的异常检测方法可参见综述\cite{akoglu2015}。
+在图像聚类任务中，我们用 K-Means 分别对手工特征和预训练 ResNet-18 提取的深度特征进行聚类，再用同一组深度特征比较 K-Means 与 Ward 层次聚类\cite{task2-he2016resnet,task1-ward}。在图像缺陷检测中，我们分别为榛子和拉链微调 ResNet-18 二分类模型，用验证集确定异常判定阈值。
 
+在气象预测中，我们用过去两小时的观测值预测十分钟后的二氧化碳浓度，比较岭回归、梯度提升树和门控循环单元（GRU）模型。在甲状腺异常检测中，我们用多尺度近邻距离衡量样本偏离正常分布的程度，并用留出的正常样本校准阈值\cite{task4-ramaswamy2000,task4-angelopoulos2023}。
+
+在拓展任务二中，我们使用 DeepSeek V4.1 Flash 构建财务问答 Agent。模型根据问题选择财务指标匹配、数据库查询、年报检索和数值计算工具，结合查询结果生成回答。
 \input{tasks/task1-clustering/report}
 \input{tasks/task2-image-anomaly/report}
 \input{tasks/task3-forecasting/report}
@@ -67,8 +61,13 @@ time-series forecasting; unsupervised learning\par}
 \FloatBarrier
 \section{总结与展望}
 \label{sec:conclusion}
-汇总各项任务的主要发现、局限与改进方向。
+五项实验中，最能区分方法的指标取决于任务目标。三种聚类方法在当前样本上的划分完全一致，但预训练特征将维度从 6,142 降至 512。此时，表示所需的存储空间和提取成本值得单独比较。后续可在背景、视角和光照变化更大的图像上复验，并分别移除颜色、纹理与形状特征，检验当前划分对拍摄条件的依赖。
 
+异常检测中，排序与阈值需要分别评价。两轮图像实验都检出了全部测试缺陷，正常图像误报总数从第一轮的 15 张降至第二轮的 9 张。甲状腺检测中，主模型检出 94 个患病样本中的 89 个，同时误报了 102 个正常样本。下一步可在独立校准集上考察不同误报预算对应的阈值，再用新样本检验召回率和精确率的变化。
+
+气象预测的收益集中在快速变化时段。与持久性基线相比，梯度提升树在突变点的 RMSE 从 7.0174 降至 6.5628~ppm，在普通时段却从 0.9418 升至 1.0392~ppm。由于两阶段实验沿用了同一测试期，后续应固定模型及突变判据，在新的连续时间段上检验这种差异能否保持。
+
+财务问答实验中，DeepSeek V4.1 Flash 在 37 道训练题中有 33 道获支持，较历史增强版少 1 道，作答 Token 用量减少 5.51\%。两次运行使用不同的模型配置，无法将差异归因于检索方法。运量与递延收入案例表明，比较期间、金额与占比都会影响趋势判断。后续应对照原始报表核查争议题，并用同一批回答检验不同评分器的一致性。
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{bib/course-report-references,%
 tasks/task1-clustering/references,%
@@ -88,9 +87,9 @@ tasks/extension/references}
   \toprule
   姓名 & 学号 & 负责内容 & 工作量占比\\
   \midrule
-  张三 & ZY2506xxx & 任务一、任务二 & 40\%\\
-  李四 & ZY2506xxx & 任务三 & 30\%\\
-  王五 & ZY2506xxx & 任务四、拓展任务 & 30\%\\
+  刘梦琨 & 24231215 & 任务一、拓展任务 & 33\%\\
+  王雅智 & 24231217 & 任务二、拓展任务 & 33\%\\
+  刘昶 & 23373523 & 任务三、任务四 & 33\%\\
   \bottomrule
 \end{tabular}
 \end{center}

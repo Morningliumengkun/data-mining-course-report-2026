@@ -1,0 +1,414 @@
+{
+  "split": "train",
+  "source_question_count": 37,
+  "subset_evaluation": false,
+  "mode": "judge_api",
+  "model_calls": 37,
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "expected_questions": 37,
+  "missing_predictions": 0,
+  "empty_answers": 0,
+  "correct_info": 33,
+  "incorrect_info": 4,
+  "insufficient_info": 0,
+  "api_failed": 0,
+  "evaluation_complete": true,
+  "support_percentage": 89.1891891891892,
+  "incorrect_percentage": 10.81081081081081,
+  "insufficient_percentage": 0.0,
+  "api_failed_percentage": 0.0,
+  "results": [
+    {
+      "question_id": "FQA-1640147-01",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "**Conclusion:** Snowflake's major strategic initiative is to **advance the \"AI Data Cloud\"** — repositioning its platform as a network for data, AI, and applications — and it is funding that push through heavy investment in platform innovation (AI/ML capabilities), new-customer acquisition, expansion within its existing base, and its partner ecosystem. ... **AI-specific build-out (Item 1):** The unified data and AI platform supports LLM/ML deployment via Cortex AI (Cortex Analyst, Cortex Search, Cortex LLM Functions, Document AI), the Snowflake ML development suite, and Snowpark Container Services (GPU-powered managed compute). ... **Why it matters to results (Item 7):** \"Our future growth is increasingly dependent on our ability to increase consumption of our platform by building and expanding the AI Data Cloud.\"",
+      "reasoning": "The context directly supports the ground truth by describing Snowflake's strategic push into AI and developer-focused platform capabilities, including AI/ML products and Snowpark Container Services, aimed at expanding use cases and increasing platform consumption. It aligns with the answer's claim of a significant strategic shift toward AI-enabled offerings, even though it does not mention every named product.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"**Conclusion:** Snowflake's major strategic initiative is to **advance the \\\"AI Data Cloud\\\"** — repositioning its platform as a network for data, AI, and applications — and it is funding that push through heavy investment in platform innovation (AI/ML capabilities), new-customer acquisition, expansion within its existing base, and its partner ecosystem. ... **AI-specific build-out (Item 1):** The unified data and AI platform supports LLM/ML deployment via Cortex AI (Cortex Analyst, Cortex Search, Cortex LLM Functions, Document AI), the Snowflake ML development suite, and Snowpark Container Services (GPU-powered managed compute). ... **Why it matters to results (Item 7):** \\\"Our future growth is increasingly dependent on our ability to increase consumption of our platform by building and expanding the AI Data Cloud.\\\"\",\n  \"reasoning\": \"The context directly supports the ground truth by describing Snowflake's strategic push into AI and developer-focused platform capabilities, including AI/ML products and Snowpark Container Services, aimed at expanding use cases and increasing platform consumption. It aligns with the answer's claim of a significant strategic shift toward AI-enabled offerings, even though it does not mention every named product.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-02",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake’s customer revenue footprint is becoming more international, while its owned/leased long-lived asset base remains increasingly U.S.-centric. Its cloud footprint is expanding through more regional deployments on the same three public clouds—AWS, Azure, and GCP—with no disclosed change in provider mix. ... The platform was available on three major public clouds across 47 regional deployments in FY2025, up from 40 in FY2024—an increase of 7 deployments, or ~17.5%. ... Management continues to invest in sales, R&D, support, and public-cloud deployments across EMEA, APJ, and Latin America",
+      "reasoning": "The context directly supports the ground truth by describing an expanding multi-cloud and multi-region footprint, increased regional deployments, and growing international revenue focus. It does not mention data sovereignty specifically, but provides substantial supporting evidence for the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake’s customer revenue footprint is becoming more international, while its owned/leased long-lived asset base remains increasingly U.S.-centric. Its cloud footprint is expanding through more regional deployments on the same three public clouds—AWS, Azure, and GCP—with no disclosed change in provider mix. ... The platform was available on three major public clouds across 47 regional deployments in FY2025, up from 40 in FY2024—an increase of 7 deployments, or ~17.5%. ... Management continues to invest in sales, R&D, support, and public-cloud deployments across EMEA, APJ, and Latin America\",\n  \"reasoning\": \"The context directly supports the ground truth by describing an expanding multi-cloud and multi-region footprint, increased regional deployments, and growing international revenue focus. It does not mention data sovereignty specifically, but provides substantial supporting evidence for the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-03",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "The main market-price risk is that Snowflake’s highly volatile public stock price directly changes the perceived value of its equity compensation, forcing it to use more equity or cash to retain employees—raising costs and dilution—while public-market volatility also exposes it to securities litigation and further share-price pressure from future equity issuance. ... stock-based compensation, net of capitalized amounts, was 41% of revenue in fiscal 2025 and 42% in fiscal 2024; the company expects it to remain substantial ... Snowflake says its stock price “declined significantly during a portion of fiscal 2025.” If the actual or perceived value of equity awards falls or becomes volatile, recruiting and retention may suffer; to manage attrition it may issue additional equity awards or increase cash compensation, which could hurt operating results and be dilutive ... Future equity issuance—including under equity incentive plans, acquisitions, financings, or conversion of its notes—may significantly dilute stockholders and reduce per-share value",
+      "reasoning": "The context directly supports the ground truth by describing Snowflake’s heavy reliance on stock-based compensation, the volatility of its public stock price, and the resulting risks to compensation costs, retention, dilution, and shareholders. It also confirms that equity compensation remained substantial in recent fiscal years, consistent with the answer’s claim that the exposure has remained significant as the company grew and granted equity awards.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"The main market-price risk is that Snowflake’s highly volatile public stock price directly changes the perceived value of its equity compensation, forcing it to use more equity or cash to retain employees—raising costs and dilution—while public-market volatility also exposes it to securities litigation and further share-price pressure from future equity issuance. ... stock-based compensation, net of capitalized amounts, was 41% of revenue in fiscal 2025 and 42% in fiscal 2024; the company expects it to remain substantial ... Snowflake says its stock price “declined significantly during a portion of fiscal 2025.” If the actual or perceived value of equity awards falls or becomes volatile, recruiting and retention may suffer; to manage attrition it may issue additional equity awards or increase cash compensation, which could hurt operating results and be dilutive ... Future equity issuance—including under equity incentive plans, acquisitions, financings, or conversion of its notes—may significantly dilute stockholders and reduce per-share value\",\n  \"reasoning\": \"The context directly supports the ground truth by describing Snowflake’s heavy reliance on stock-based compensation, the volatility of its public stock price, and the resulting risks to compensation costs, retention, dilution, and shareholders. It also confirms that equity compensation remained substantial in recent fiscal years, consistent with the answer’s claim that the exposure has remained significant as the company grew and granted equity awards.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-04",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "\"We will continue to invest significantly in research and development to improve our platform, including in the areas of data science and AI Technology.\" (Item 7, MD&A — \"Investing in Growth and Scaling our Business\"). The context also states Snowflake is concentrating investment in research and development of its platform — especially data science and AI Technology (e.g., Snowflake Cortex AI, Snowpark) — and in domestic and international expansion.",
+      "reasoning": "The context directly supports the ground truth's claim that the company is significantly investing in R&D, AI technology, and platform enhancements. Although it does not mention sales and marketing investment, it provides partial and consistent evidence for the answer, which is sufficient for CORRECT_INFO.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"\\\"We will continue to invest significantly in research and development to improve our platform, including in the areas of data science and AI Technology.\\\" (Item 7, MD&A — \\\"Investing in Growth and Scaling our Business\\\"). The context also states Snowflake is concentrating investment in research and development of its platform — especially data science and AI Technology (e.g., Snowflake Cortex AI, Snowpark) — and in domestic and international expansion.\",\n  \"reasoning\": \"The context directly supports the ground truth's claim that the company is significantly investing in R&D, AI technology, and platform enhancements. Although it does not mention sales and marketing investment, it provides partial and consistent evidence for the answer, which is sufficient for CORRECT_INFO.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-05",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake’s revenue growth trend was strong but steadily decelerating. Revenue rose from $592.0 million in FY2021 to $3.626 billion in FY2025, while annual growth slowed from 106.0% in FY2022 to 69.4% in FY2023, 35.9% in FY2024, and 29.2% in FY2025. In the latest year, revenue increased from $2.806 billion to $3.626 billion.",
+      "reasoning": "The context supports the ground truth by showing strong revenue growth over recent years and double-digit growth in the latest fiscal year (29.2%), even though it also notes deceleration. It does not mention customer base or usage expansion, but provides partial supporting evidence consistent with the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake’s revenue growth trend was strong but steadily decelerating. Revenue rose from $592.0 million in FY2021 to $3.626 billion in FY2025, while annual growth slowed from 106.0% in FY2022 to 69.4% in FY2023, 35.9% in FY2024, and 29.2% in FY2025. In the latest year, revenue increased from $2.806 billion to $3.626 billion.\",\n  \"reasoning\": \"The context supports the ground truth by showing strong revenue growth over recent years and double-digit growth in the latest fiscal year (29.2%), even though it also notes deceleration. It does not mention customer base or usage expansion, but provides partial supporting evidence consistent with the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-06",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "The platform is positioned to \"apply AI to solve business problems,\" and the AI product category is described as enabling customers to build and deploy LLMs, ML models, and other AI functionality... Continued investment in the Native Application program (build, operate, market applications in the AI Data Cloud) and Snowpark/Snowpark Container Services, plus a stated commitment to \"expanding our platform's product features and use cases and supporting developers.\" ... The company says it will keep making significant R&D investments and hiring technical talent to \"enable new use cases, strengthen our technical lead in our platform's architecture, and increase our differentiation through enhanced collaboration capabilities.\"",
+      "reasoning": "The context directly supports the ground truth by describing emphasis on AI, Snowpark/developer tools, Snowpark Container Services, the Native Application program, recent product launches, and continued R&D and platform investment.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"The platform is positioned to \\\"apply AI to solve business problems,\\\" and the AI product category is described as enabling customers to build and deploy LLMs, ML models, and other AI functionality... Continued investment in the Native Application program (build, operate, market applications in the AI Data Cloud) and Snowpark/Snowpark Container Services, plus a stated commitment to \\\"expanding our platform's product features and use cases and supporting developers.\\\" ... The company says it will keep making significant R&D investments and hiring technical talent to \\\"enable new use cases, strengthen our technical lead in our platform's architecture, and increase our differentiation through enhanced collaboration capabilities.\\\"\",\n  \"reasoning\": \"The context directly supports the ground truth by describing emphasis on AI, Snowpark/developer tools, Snowpark Container Services, the Native Application program, recent product launches, and continued R&D and platform investment.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-07",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake's primary market risk exposures, per Item 7A of its FY2025 10-K (snow-20250131.htm), are: 1. Interest rate risk ... 2. Foreign currency exchange risk ... 3. Other market risk — strategic investments / equity price risk ... Strategic investments ... are exposed to public and private market volatility, observable-transaction adjustments, and impairment, which can cause results to fluctuate.",
+      "reasoning": "The context directly identifies the company's primary market risk categories as interest rate risk, foreign currency exchange risk, and strategic investment/equity price risk. This aligns with and supports the ground truth answer's discussion of FX risk, interest-rate/investment fair-value risk, and equity/market-price risk, even though it does not mention liquidity/credit risk or customer concentration.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake's primary market risk exposures, per Item 7A of its FY2025 10-K (snow-20250131.htm), are: 1. Interest rate risk ... 2. Foreign currency exchange risk ... 3. Other market risk — strategic investments / equity price risk ... Strategic investments ... are exposed to public and private market volatility, observable-transaction adjustments, and impairment, which can cause results to fluctuate.\",\n  \"reasoning\": \"The context directly identifies the company's primary market risk categories as interest rate risk, foreign currency exchange risk, and strategic investment/equity price risk. This aligns with and supports the ground truth answer's discussion of FX risk, interest-rate/investment fair-value risk, and equity/market-price risk, even though it does not mention liquidity/credit risk or customer concentration.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-08",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "On November 25, 2024, Snowflake acquired all outstanding capital stock of Datavolo, a privately held company building dataflow infrastructure for multimodal data pipelines for enterprise AI. ... Snowflake incurred $11.0 million in fiscal 2025 costs in connection with a restructuring plan for a majority-owned subsidiary, recorded within research and development expenses. ... In November 2024, Snowflake entered an agreement for a new office facility in Menlo Park, California; during the three months ending April 30, 2025, it began exiting the San Mateo office and relocating.",
+      "reasoning": "The context directly supports the ground truth by describing the Datavolo acquisition for multimodal dataflow capabilities, restructuring costs at a majority-owned subsidiary, and an office exit/relocation action.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"On November 25, 2024, Snowflake acquired all outstanding capital stock of Datavolo, a privately held company building dataflow infrastructure for multimodal data pipelines for enterprise AI. ... Snowflake incurred $11.0 million in fiscal 2025 costs in connection with a restructuring plan for a majority-owned subsidiary, recorded within research and development expenses. ... In November 2024, Snowflake entered an agreement for a new office facility in Menlo Park, California; during the three months ending April 30, 2025, it began exiting the San Mateo office and relocating.\",\n  \"reasoning\": \"The context directly supports the ground truth by describing the Datavolo acquisition for multimodal dataflow capabilities, restructuring costs at a majority-owned subsidiary, and an office exit/relocation action.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-09",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Profitability deteriorated over the two most recent fiscal years: Snowflake’s net loss widened to $1.286 billion for the fiscal year ended Jan. 31, 2025, from $836.1 million for the year ended Jan. 31, 2024—an absolute worsening of $449.5 million. Operating loss also widened to $1.456 billion from $1.095 billion, worsening by $361.2 million. Gross profit improved over the same periods, rising to $2.412 billion from $1.908 billion, an increase of $503.8 million, but this was not enough to prevent larger operating and net losses.",
+      "reasoning": "The context directly supports the ground truth by stating that profitability deteriorated, net losses widened, and operating losses widened, even though gross profit improved. This aligns with the answer that profitability weakened due to growing losses.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Profitability deteriorated over the two most recent fiscal years: Snowflake’s net loss widened to $1.286 billion for the fiscal year ended Jan. 31, 2025, from $836.1 million for the year ended Jan. 31, 2024—an absolute worsening of $449.5 million. Operating loss also widened to $1.456 billion from $1.095 billion, worsening by $361.2 million. Gross profit improved over the same periods, rising to $2.412 billion from $1.908 billion, an increase of $503.8 million, but this was not enough to prevent larger operating and net losses.\",\n  \"reasoning\": \"The context directly supports the ground truth by stating that profitability deteriorated, net losses widened, and operating losses widened, even though gross profit improved. This aligns with the answer that profitability weakened due to growing losses.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-01",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Net product sales: $3.109B in 2024, $6.671B in 2023, and $18.435B in 2022—a 53% decline in 2024 after a roughly 64% decline in 2023. ... COVID vaccine sales were $3.084B in 2024, $6.671B in 2023, and $18.435B in 2022. RSV vaccine sales were $25M in 2024, following its Q3 2024 launch... Total revenue: $3.236B in 2024 versus $6.848B in 2023 and $19.263B in 2022. The 2024 decline was 53%, driven primarily by lower COVID vaccine product sales... RSV sales did not significantly affect total product sales in 2024.",
+      "reasoning": "The context explicitly reports significant declines in product sales and total revenue in 2024, driven primarily by lower COVID vaccine sales, while RSV vaccine sales were only $25M and did not significantly affect total product sales. This directly supports the ground truth answer.",
+      "raw_judge_response": "{\"context_quality\":\"CORRECT_INFO\",\"evidence_text\":\"Net product sales: $3.109B in 2024, $6.671B in 2023, and $18.435B in 2022—a 53% decline in 2024 after a roughly 64% decline in 2023. ... COVID vaccine sales were $3.084B in 2024, $6.671B in 2023, and $18.435B in 2022. RSV vaccine sales were $25M in 2024, following its Q3 2024 launch... Total revenue: $3.236B in 2024 versus $6.848B in 2023 and $19.263B in 2022. The 2024 decline was 53%, driven primarily by lower COVID vaccine product sales... RSV sales did not significantly affect total product sales in 2024.\",\"reasoning\":\"The context explicitly reports significant declines in product sales and total revenue in 2024, driven primarily by lower COVID vaccine sales, while RSV vaccine sales were only $25M and did not significantly affect total product sales. This directly supports the ground truth answer.\"}"
+    },
+    {
+      "question_id": "FQA-1682852-02",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Moderna operates as one operating and reportable segment—an integrated business focused on discovering, developing, and commercializing mRNA-based medicines. Its most important commercial business is currently its COVID-19 vaccine, Spikevax, which accounted for $3.084 billion of $3.109 billion in 2024 net product sales, or about 99.2%. Its second commercial product, the RSV vaccine mRESVIA, contributed only $25 million in 2024 and was not significant to total product sales.",
+      "reasoning": "The context provides partial supporting evidence for the ground truth's key point that the respiratory franchise is currently most important: it states that Spikevax (COVID-19 vaccine) accounts for about 99.2% of 2024 net product sales and that RSV vaccine mRESVIA is much smaller. It does not list the four franchises and instead describes one operating/reportable segment, but it still contains relevant information consistent with the answer's emphasis on respiratory vaccines as the most important revenue driver.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Moderna operates as one operating and reportable segment—an integrated business focused on discovering, developing, and commercializing mRNA-based medicines. Its most important commercial business is currently its COVID-19 vaccine, Spikevax, which accounted for $3.084 billion of $3.109 billion in 2024 net product sales, or about 99.2%. Its second commercial product, the RSV vaccine mRESVIA, contributed only $25 million in 2024 and was not significant to total product sales.\",\n  \"reasoning\": \"The context provides partial supporting evidence for the ground truth's key point that the respiratory franchise is currently most important: it states that Spikevax (COVID-19 vaccine) accounts for about 99.2% of 2024 net product sales and that RSV vaccine mRESVIA is much smaller. It does not list the four franchises and instead describes one operating/reportable segment, but it still contains relevant information consistent with the answer's emphasis on respiratory vaccines as the most important revenue driver.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-03",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Moderna’s stated capital-return approach prioritizes share repurchases over dividends: it has never paid cash dividends, does not intend to pay dividends in the foreseeable future, and plans to retain future earnings to fund growth and development or return cash via share repurchases. Its board authorized a $3.0 billion repurchase program on August 1, 2022, with no expiration; $1.7 billion remained available as of December 31, 2024, and no shares were repurchased in Q4 2024.",
+      "reasoning": "The context directly supports the ground truth that the company does not pay cash dividends and does not expect to pay dividends in the foreseeable future. It also provides related buyback information, which is consistent with the overall capital-return approach and does not contradict the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Moderna’s stated capital-return approach prioritizes share repurchases over dividends: it has never paid cash dividends, does not intend to pay dividends in the foreseeable future, and plans to retain future earnings to fund growth and development or return cash via share repurchases. Its board authorized a $3.0 billion repurchase program on August 1, 2022, with no expiration; $1.7 billion remained available as of December 31, 2024, and no shares were repurchased in Q4 2024.\",\n  \"reasoning\": \"The context directly supports the ground truth that the company does not pay cash dividends and does not expect to pay dividends in the foreseeable future. It also provides related buyback information, which is consistent with the overall capital-return approach and does not contradict the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-04",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Moderna’s primary market risk exposures are **interest-rate risk** and **foreign-currency risk**. ... **Interest-rate risk:** Its cash and marketable-securities portfolio is exposed to changes in U.S. interest rates. Moderna considers the exposure not significant given short maturities and low-risk investments... **Foreign-currency risk:** International sales and expenses create significant exposure...",
+      "reasoning": "The context explicitly identifies interest-rate risk and foreign-currency risk as the company's primary market risk exposures, and describes interest-rate exposure as not significant while foreign-currency exposure is significant, which aligns with the ground truth answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Moderna’s primary market risk exposures are **interest-rate risk** and **foreign-currency risk**. ... **Interest-rate risk:** Its cash and marketable-securities portfolio is exposed to changes in U.S. interest rates. Moderna considers the exposure not significant given short maturities and low-risk investments... **Foreign-currency risk:** International sales and expenses create significant exposure...\",\n  \"reasoning\": \"The context explicitly identifies interest-rate risk and foreign-currency risk as the company's primary market risk exposures, and describes interest-rate exposure as not significant while foreign-currency exposure is significant, which aligns with the ground truth answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-05",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Moderna’s revenue fell sharply and continuously from 2022 through 2024. Revenue was $19.263 billion in 2022, $6.848 billion in 2023 (down 64.4%), and $3.236 billion in 2024 (down 52.7% from 2023), a cumulative decline of 83.2% over the two years.",
+      "reasoning": "The context directly supports the ground truth’s core claim that revenue declined markedly between 2022 and 2024, providing specific figures and cumulative decline. It does not mention the COVID vaccine or RSV drivers, but it provides sufficient supporting evidence for the overall trend.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Moderna’s revenue fell sharply and continuously from 2022 through 2024. Revenue was $19.263 billion in 2022, $6.848 billion in 2023 (down 64.4%), and $3.236 billion in 2024 (down 52.7% from 2023), a cumulative decline of 83.2% over the two years.\",\n  \"reasoning\": \"The context directly supports the ground truth’s core claim that revenue declined markedly between 2022 and 2024, providing specific figures and cumulative decline. It does not mention the COVID vaccine or RSV drivers, but it provides sufficient supporting evidence for the overall trend.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-06",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Modernа’s vaccine commercial dynamics deteriorated in 2024: COVID vaccine sales fell sharply as the market became endemic and seasonal, and its COVID market share declined amid increased competition. Its RSV vaccine launched into a market already held by Pfizer and GSK, and Moderna was third to market with limited 2024 share. The company expects further product-sales pressure in 2025. ... In 2024, however, its COVID vaccine market share declined due in part to increased commercial competition, and Moderna cited difficulties maintaining COVID vaccine market share. ... Moderna was third to market behind Pfizer and GSK, which had larger 2024 market shares. Moderna said it faced difficulties gaining U.S. RSV market share. ... Moderna expects product sales to decline further in 2025 due to potentially lower vaccination rates, fulfillment of most advance purchase agreements, and increasing competitive pressure.",
+      "reasoning": "The context directly supports the ground truth’s core claims: commercial challenges and competitive pressure increased, COVID market share declined, and Moderna had difficulty gaining RSV share against larger rivals. It does not mention adapting commercial strategy or potentially spending more, but it provides substantial supporting evidence consistent with the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Modernа’s vaccine commercial dynamics deteriorated in 2024: COVID vaccine sales fell sharply as the market became endemic and seasonal, and its COVID market share declined amid increased competition. Its RSV vaccine launched into a market already held by Pfizer and GSK, and Moderna was third to market with limited 2024 share. The company expects further product-sales pressure in 2025. ... In 2024, however, its COVID vaccine market share declined due in part to increased commercial competition, and Moderna cited difficulties maintaining COVID vaccine market share. ... Moderna was third to market behind Pfizer and GSK, which had larger 2024 market shares. Moderna said it faced difficulties gaining U.S. RSV market share. ... Moderna expects product sales to decline further in 2025 due to potentially lower vaccination rates, fulfillment of most advance purchase agreements, and increasing competitive pressure.\",\n  \"reasoning\": \"The context directly supports the ground truth’s core claims: commercial challenges and competitive pressure increased, COVID market share declined, and Moderna had difficulty gaining RSV share against larger rivals. It does not mention adapting commercial strategy or potentially spending more, but it provides substantial supporting evidence consistent with the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-07",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Moderna’s revenue is overwhelmingly from net product sales—primarily its COVID-19 vaccine Spikevax—with a small and shrinking “other revenue” stream from grants, collaborations, and licensing/royalties. ... the 2024 RSV launch (mRESVIA) was too small to offset the decline. ... Net product sales: $3.109B in 2024 vs. $6.671B in 2023, down about 53%. COVID product sales were $3.084B; RSV was $25M. ... RSV sales commenced in Q3 2024 but did not significantly affect total product sales.",
+      "reasoning": "The context supports the ground truth by identifying Spikevax/COVID vaccine as the dominant revenue source and noting the 2024 RSV vaccine launch (mRESVIA), while also showing RSV sales were small and Spikevax remained dominant near term. This is consistent with the answer’s point that the company began diversifying beyond a single product but remained primarily dependent on Spikevax.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Moderna’s revenue is overwhelmingly from net product sales—primarily its COVID-19 vaccine Spikevax—with a small and shrinking “other revenue” stream from grants, collaborations, and licensing/royalties. ... the 2024 RSV launch (mRESVIA) was too small to offset the decline. ... Net product sales: $3.109B in 2024 vs. $6.671B in 2023, down about 53%. COVID product sales were $3.084B; RSV was $25M. ... RSV sales commenced in Q3 2024 but did not significantly affect total product sales.\",\n  \"reasoning\": \"The context supports the ground truth by identifying Spikevax/COVID vaccine as the dominant revenue source and noting the 2024 RSV vaccine launch (mRESVIA), while also showing RSV sales were small and Spikevax remained dominant near term. This is consistent with the answer’s point that the company began diversifying beyond a single product but remained primarily dependent on Spikevax.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-08",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "“We have never declared or paid cash dividends on our common stock and do not expect to pay dividends … for the foreseeable future.” / “The FY2024 filing adds more detail on board discretion and contractual restrictions, but it does not change the no-dividend policy.”",
+      "reasoning": "The context directly states that the dividend policy was unchanged and that the FY2024 filing does not change the no-dividend policy, aligning with the ground truth answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"“We have never declared or paid cash dividends on our common stock and do not expect to pay dividends … for the foreseeable future.” / “The FY2024 filing adds more detail on board discretion and contractual restrictions, but it does not change the no-dividend policy.”\",\n  \"reasoning\": \"The context directly states that the dividend policy was unchanged and that the FY2024 filing does not change the no-dividend policy, aligning with the ground truth answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-09",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "A rise in market interest rates would reduce the fair value of Moderna’s investment portfolio, but the company considers the exposure limited because its marketable securities have short-term maturities and low-risk profiles. ... A hypothetical immediate and uniform 1-percentage-point increase in market rates from December 31, 2024 would reduce the net fair value of its marketable securities by approximately $53 million. Moderna also says it does not anticipate significant interest-rate risk given the portfolio’s short maturities and low-risk profile.",
+      "reasoning": "The context directly supports the ground truth: it states that interest-rate exposure is limited due to short-term, low-risk securities and quantifies a 1-percentage-point rate increase as reducing fair value by approximately $53 million, consistent with roughly fifty million dollars and limited but measurable exposure.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"A rise in market interest rates would reduce the fair value of Moderna’s investment portfolio, but the company considers the exposure limited because its marketable securities have short-term maturities and low-risk profiles. ... A hypothetical immediate and uniform 1-percentage-point increase in market rates from December 31, 2024 would reduce the net fair value of its marketable securities by approximately $53 million. Moderna also says it does not anticipate significant interest-rate risk given the portfolio’s short maturities and low-risk profile.\",\n  \"reasoning\": \"The context directly supports the ground truth: it states that interest-rate exposure is limited due to short-term, low-risk securities and quantifies a 1-percentage-point rate increase as reducing fair value by approximately $53 million, consistent with roughly fifty million dollars and limited but measurable exposure.\"\n}"
+    },
+    {
+      "question_id": "FQA-1682852-10",
+      "company_cik": "1682852",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Profitability deteriorated sharply from 2022 to 2023 and remained deeply negative in 2024, though the net loss narrowed slightly. ... 2022: Revenue $19.263B, operating income $9.420B, net income $8.362B — profitable ... 2023: Revenue fell to $6.848B (about -64.5%), producing an operating loss of $4.239B and a net loss of $4.714B — a swing from profit to loss. ... 2024: Revenue fell further to $3.236B (about -52.7%), with an operating loss of $3.945B and a net loss of $3.561B.",
+      "reasoning": "The context directly supports the ground truth by showing a swing from substantial 2022 net profit to net and operating losses in 2023 and 2024, alongside sharp revenue declines. It does not explicitly mention sustained high R&D and operating costs, but provides sufficient supporting financial evidence.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Profitability deteriorated sharply from 2022 to 2023 and remained deeply negative in 2024, though the net loss narrowed slightly. ... 2022: Revenue $19.263B, operating income $9.420B, net income $8.362B — profitable ... 2023: Revenue fell to $6.848B (about -64.5%), producing an operating loss of $4.239B and a net loss of $4.714B — a swing from profit to loss. ... 2024: Revenue fell further to $3.236B (about -52.7%), with an operating loss of $3.945B and a net loss of $3.561B.\",\n  \"reasoning\": \"The context directly supports the ground truth by showing a swing from substantial 2022 net profit to net and operating losses in 2023 and 2024, alongside sharp revenue declines. It does not explicitly mention sustained high R&D and operating costs, but provides sufficient supporting financial evidence.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-01",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "The highlighted subscription-related risk is a timing/lag risk in revenue recognition: ServiceNow generally recognizes subscription revenue ratably over the subscription term, so a decline in new subscriptions, renewals, or expansion contracts may have limited impact on current-period revenue but will reduce future operating results. A significant portion of each period’s revenue comes from deferred revenue recognized from prior-period subscriptions, and the subscription model also makes it difficult to rapidly increase revenue through new sales or quickly adjust the cost structure if subscriptions decline.",
+      "reasoning": "The context directly supports the core ground-truth answer by explaining that subscription revenue is recognized over the contract term, so declines in new subscriptions or renewals may not immediately appear in current results and instead affect future operating results. It does not mention the additional point about revenue-growth deceleration as the business matures, but it provides substantial supporting evidence for the highlighted subscription-related risk.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"The highlighted subscription-related risk is a timing/lag risk in revenue recognition: ServiceNow generally recognizes subscription revenue ratably over the subscription term, so a decline in new subscriptions, renewals, or expansion contracts may have limited impact on current-period revenue but will reduce future operating results. A significant portion of each period’s revenue comes from deferred revenue recognized from prior-period subscriptions, and the subscription model also makes it difficult to rapidly increase revenue through new sales or quickly adjust the cost structure if subscriptions decline.\",\n  \"reasoning\": \"The context directly supports the core ground-truth answer by explaining that subscription revenue is recognized over the contract term, so declines in new subscriptions or renewals may not immediately appear in current results and instead affect future operating results. It does not mention the additional point about revenue-growth deceleration as the business matures, but it provides substantial supporting evidence for the highlighted subscription-related risk.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-02",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Yes—two notable items, neither a restatement. - Immaterial cash-flow classification error (Q1 2024): ServiceNow identified an immaterial error in the March 31, 2024 condensed consolidated statements of cash flows. A $184 million second installment payment for a business combination was incorrectly classified as an investing cash outflow instead of a financing cash outflow... - Change in accounting estimate—data center equipment useful life: Effective fiscal 2024, ServiceNow increased the estimated useful life of data center equipment from four to five years. The change reduced 2024 depreciation expense by $101 million and increased net income by $81 million... Other points: prior-period reclassifications were made for presentation only and did not result in a restatement...",
+      "reasoning": "The context directly supports the affirmative part of the answer by identifying notable accounting matters and adjustments in the financial statements, including an immaterial cash-flow classification error, a change in accounting estimate, and prior-period reclassifications. Although it does not mention share-based compensation or deferred tax adjustments specifically, it provides partial supporting evidence that notable accounting matters/adjustments were highlighted.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Yes—two notable items, neither a restatement. - Immaterial cash-flow classification error (Q1 2024): ServiceNow identified an immaterial error in the March 31, 2024 condensed consolidated statements of cash flows. A $184 million second installment payment for a business combination was incorrectly classified as an investing cash outflow instead of a financing cash outflow... - Change in accounting estimate—data center equipment useful life: Effective fiscal 2024, ServiceNow increased the estimated useful life of data center equipment from four to five years. The change reduced 2024 depreciation expense by $101 million and increased net income by $81 million... Other points: prior-period reclassifications were made for presentation only and did not result in a restatement...\",\n  \"reasoning\": \"The context directly supports the affirmative part of the answer by identifying notable accounting matters and adjustments in the financial statements, including an immaterial cash-flow classification error, a change in accounting estimate, and prior-period reclassifications. Although it does not mention share-based compensation or deferred tax adjustments specifically, it provides partial supporting evidence that notable accounting matters/adjustments were highlighted.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-03",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "ServiceNow is positioned as an early enterprise-AI workflow leader, with AI embedded in the Now Platform through Now Assist and monetized as an add-on for certain products. The 10-K says the Now Platform is “uniquely positioned” to bring GenAI and agentic AI to the enterprise, supports ServiceNow, third-party and customer LLMs, and includes AI governance, monitoring and guardrails (now-20241231.htm, Item 1, chunks 733/740). Recent trend: ServiceNow says it has continued expanding the Now Assist portfolio since launching AI-powered product versions and plans further AI embedding; agentic AI is now available as a Now Assist feature, and industry solutions increasingly use Now Assist (Item 1, chunks 734/736/754). Qualitatively, this indicates broadening AI adoption and product scope.",
+      "reasoning": "The context directly supports the ground truth by describing ServiceNow's AI positioning through Now Assist, its embedding of GenAI and agentic AI in the Now Platform, and the recent expansion of AI features and product integrations.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"ServiceNow is positioned as an early enterprise-AI workflow leader, with AI embedded in the Now Platform through Now Assist and monetized as an add-on for certain products. The 10-K says the Now Platform is “uniquely positioned” to bring GenAI and agentic AI to the enterprise, supports ServiceNow, third-party and customer LLMs, and includes AI governance, monitoring and guardrails (now-20241231.htm, Item 1, chunks 733/740). Recent trend: ServiceNow says it has continued expanding the Now Assist portfolio since launching AI-powered product versions and plans further AI embedding; agentic AI is now available as a Now Assist feature, and industry solutions increasingly use Now Assist (Item 1, chunks 734/736/754). Qualitatively, this indicates broadening AI adoption and product scope.\",\n  \"reasoning\": \"The context directly supports the ground truth by describing ServiceNow's AI positioning through Now Assist, its embedding of GenAI and agentic AI in the Now Platform, and the recent expansion of AI features and product integrations.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-04",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "ServiceNow’s operating expense base grew meaningfully in FY2024, with spending shifting slightly toward R&D. Total operating expenses rose to $7.333 billion from $6.288 billion, an increase of $1.045 billion, or about 16.6%... The other increases were: sales and marketing +$553 million, and G&A +$73 million.",
+      "reasoning": "The context supports the ground truth that operating expenses increased significantly in the most recent year, including a notable sales and marketing increase. Although it does not mention cost of revenue or advertising specifically, it provides consistent supporting evidence of broad operating expense growth.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"ServiceNow’s operating expense base grew meaningfully in FY2024, with spending shifting slightly toward R&D. Total operating expenses rose to $7.333 billion from $6.288 billion, an increase of $1.045 billion, or about 16.6%... The other increases were: sales and marketing +$553 million, and G&A +$73 million.\",\n  \"reasoning\": \"The context supports the ground truth that operating expenses increased significantly in the most recent year, including a notable sales and marketing increase. Although it does not mention cost of revenue or advertising specifically, it provides consistent supporting evidence of broad operating expense growth.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-05",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Evolving data laws: Laws governing data privacy/security, AI/machine learning, data sovereignty, residency, portability, transfer, and processing could restrict how ServiceNow uses or processes customer data, raise compliance costs, or limit service availability. It specifically cites the EU Data Act and EU AI Act. Cross-border data transfers: The Trans-Atlantic Data Privacy Framework may face legal challenges or regulatory interpretation, creating uncertainty for U.S.–EU data transfers. Region-specific services: Local data hosting and support require significant investment and compliance with local laws; actual or perceived noncompliance could lead to investigations, fines, damages, orders, litigation, or reputational harm.",
+      "reasoning": "The context directly supports the ground truth by describing increased regulatory scrutiny around data use, cross-border transfers, residency, EU Data Act/AI Act, trans-Atlantic data frameworks, and region-specific hosting and compliance burdens that could restrict service delivery.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Evolving data laws: Laws governing data privacy/security, AI/machine learning, data sovereignty, residency, portability, transfer, and processing could restrict how ServiceNow uses or processes customer data, raise compliance costs, or limit service availability. It specifically cites the EU Data Act and EU AI Act. Cross-border data transfers: The Trans-Atlantic Data Privacy Framework may face legal challenges or regulatory interpretation, creating uncertainty for U.S.–EU data transfers. Region-specific services: Local data hosting and support require significant investment and compliance with local laws; actual or perceived noncompliance could lead to investigations, fines, damages, orders, litigation, or reputational harm.\",\n  \"reasoning\": \"The context directly supports the ground truth by describing increased regulatory scrutiny around data use, cross-border transfers, residency, EU Data Act/AI Act, trans-Atlantic data frameworks, and region-specific hosting and compliance burdens that could restrict service delivery.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-06",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "INCORRECT_INFO",
+      "evidence_text": "ServiceNow’s debt profile is simple and stable: essentially one fixed-rate, unsecured bond tranche, with no meaningful near-term principal repayment. ... The debt consists of **$1.5 billion principal of 1.40% fixed-rate notes due Sept. 1, 2030** ... The prior **0% convertible senior notes were converted or settled by June 1, 2022** and are no longer outstanding.",
+      "reasoning": "The context directly contradicts the ground truth’s claim that the company carries long-term convertible debt from the 2020 indenture. It states that the only debt is a fixed-rate unsecured bond tranche and that the prior convertible senior notes were converted or settled by June 1, 2022 and are no longer outstanding. Although the context supports the modest-leverage portion of the answer, it conflicts with the convertible-debt characterization.",
+      "raw_judge_response": "{\n  \"context_quality\": \"INCORRECT_INFO\",\n  \"evidence_text\": \"ServiceNow’s debt profile is simple and stable: essentially one fixed-rate, unsecured bond tranche, with no meaningful near-term principal repayment. ... The debt consists of **$1.5 billion principal of 1.40% fixed-rate notes due Sept. 1, 2030** ... The prior **0% convertible senior notes were converted or settled by June 1, 2022** and are no longer outstanding.\",\n  \"reasoning\": \"The context directly contradicts the ground truth’s claim that the company carries long-term convertible debt from the 2020 indenture. It states that the only debt is a fixed-rate unsecured bond tranche and that the prior convertible senior notes were converted or settled by June 1, 2022 and are no longer outstanding. Although the context supports the modest-leverage portion of the answer, it conflicts with the convertible-debt characterization.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-07",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Conclusion: On the evidence retrieved, ServiceNow’s liquidity and asset base appear to have strengthened in the most recent period... Supporting facts... Cash and cash equivalents rose to $2.304 billion from $1.897 billion, up about 21.5%... Current assets rose to $9.187 billion from $7.777 billion, up about 18.1%...",
+      "reasoning": "The context provides supporting facts that cash and cash equivalents and current assets increased year over year, and it explicitly concludes that liquidity and the asset base appear to have strengthened. This aligns with the ground truth answer, even though some metrics were not retrieved.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Conclusion: On the evidence retrieved, ServiceNow’s liquidity and asset base appear to have strengthened in the most recent period... Supporting facts... Cash and cash equivalents rose to $2.304 billion from $1.897 billion, up about 21.5%... Current assets rose to $9.187 billion from $7.777 billion, up about 18.1%...\",\n  \"reasoning\": \"The context provides supporting facts that cash and cash equivalents and current assets increased year over year, and it explicitly concludes that liquidity and the asset base appear to have strengthened. This aligns with the ground truth answer, even though some metrics were not retrieved.\"\n}"
+    },
+    {
+      "question_id": "FQA-1373715-08",
+      "company_cik": "1373715",
+      "status": "SCORED",
+      "context_quality": "INCORRECT_INFO",
+      "evidence_text": "Deferred revenue remains overwhelmingly current (about 98.6% of the total), consistent with the company's practice of invoicing annually in advance... Deferred revenue, noncurrent | $95M | $81M | $70M | +$14M (+17.3%) ... This is growth in the same line items rather than a reclassification: the filing discloses no accounting-standard adoption or reclassification that changed how customer contracts are presented.",
+      "reasoning": "The context supports a material increase in deferred revenue and growth in advance billings, but it directly contradicts the ground truth's claim of a shift toward non-current customer liabilities: it states deferred revenue remains overwhelmingly current (about 98.6%) and noncurrent deferred revenue is only $95M, with no reclassification or presentation change.",
+      "raw_judge_response": "{\n  \"context_quality\": \"INCORRECT_INFO\",\n  \"evidence_text\": \"Deferred revenue remains overwhelmingly current (about 98.6% of the total), consistent with the company's practice of invoicing annually in advance... Deferred revenue, noncurrent | $95M | $81M | $70M | +$14M (+17.3%) ... This is growth in the same line items rather than a reclassification: the filing discloses no accounting-standard adoption or reclassification that changed how customer contracts are presented.\",\n  \"reasoning\": \"The context supports a material increase in deferred revenue and growth in advance billings, but it directly contradicts the ground truth's claim of a shift toward non-current customer liabilities: it states deferred revenue remains overwhelmingly current (about 98.6%) and noncurrent deferred revenue is only $95M, with no reclassification or presentation change.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-01",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Norfolk Southern’s freight volume rebounded in 2024 after a slight decline in 2023, but revenue intensity—revenue per unit—continued to fall in both years. So recent revenue was pressured more by lower revenue per unit than by volume.\n\n**Revenue intensity (revenue per unit):**\n- **2024:** $1,718, down **5%** vs. 2023.\n- **2023:** $1,802, down **3%** vs. 2022.",
+      "reasoning": "The context provides relevant evidence that revenue intensity/revenue per unit declined in the most recent year, which aligns with the ground truth's statement of a modest decline in revenue per thousand revenue ton miles. Its volume measure is in units rather than revenue ton miles, so the reported 5% volume rebound is not a direct contradiction of the stable revenue-ton-mile trend.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Norfolk Southern’s freight volume rebounded in 2024 after a slight decline in 2023, but revenue intensity—revenue per unit—continued to fall in both years. So recent revenue was pressured more by lower revenue per unit than by volume.\\n\\n**Revenue intensity (revenue per unit):**\\n- **2024:** $1,718, down **5%** vs. 2023.\\n- **2023:** $1,802, down **3%** vs. 2022.\",\n  \"reasoning\": \"The context provides relevant evidence that revenue intensity/revenue per unit declined in the most recent year, which aligns with the ground truth's statement of a modest decline in revenue per thousand revenue ton miles. Its volume measure is in units rather than revenue ton miles, so the reported 5% volume rebound is not a direct contradiction of the stable revenue-ton-mile trend.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-02",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Norfolk Southern's Item 7A market-risk disclosure is narrow: the only market risk it quantifies is interest rate risk on fixed-rate debt. ... Separately, the business sections identify fuel/energy price volatility as the most consequential commodity-type market exposure, though it is addressed qualitatively under Risk Factors rather than quantified in Item 7A. ... Credit/capital markets access (Item 1A, 2024): reliance on debt issuance and receivables sales; instability could raise costs or push ratings below investment grade. ... No foreign-currency translation or commodity-derivative sensitivity disclosure was located in the Item 7A cross-referenced 'Market Risks' text; the 2024 and 2023 disclosures address interest rates only.",
+      "reasoning": "The context supports the ground truth by identifying fuel/energy commodity price exposure as the most consequential commodity-type market risk, interest rate risk on fixed-rate debt as the only quantified market risk, and financing/credit-market access risk as another exposure. It also indicates no foreign-currency sensitivity disclosure, consistent with currency risk being minimal.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Norfolk Southern's Item 7A market-risk disclosure is narrow: the only market risk it quantifies is interest rate risk on fixed-rate debt. ... Separately, the business sections identify fuel/energy price volatility as the most consequential commodity-type market exposure, though it is addressed qualitatively under Risk Factors rather than quantified in Item 7A. ... Credit/capital markets access (Item 1A, 2024): reliance on debt issuance and receivables sales; instability could raise costs or push ratings below investment grade. ... No foreign-currency translation or commodity-derivative sensitivity disclosure was located in the Item 7A cross-referenced 'Market Risks' text; the 2024 and 2023 disclosures address interest rates only.\",\n  \"reasoning\": \"The context supports the ground truth by identifying fuel/energy commodity price exposure as the most consequential commodity-type market risk, interest rate risk on fixed-rate debt as the only quantified market risk, and financing/credit-market access risk as another exposure. It also indicates no foreign-currency sensitivity disclosure, consistent with currency risk being minimal.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-03",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "INCORRECT_INFO",
+      "evidence_text": "**Conclusion:** In the most recent year (fiscal 2024), Norfolk Southern's freight volumes rose while operating revenue was essentially flat — slightly lower — as higher volume was offset by lower revenue per unit.\n\n- Total units: 7,056.8 thousand vs. 6,744.4 thousand, up 5% (calculated +4.6%).",
+      "reasoning": "The context explicitly states that freight volumes rose 5% in fiscal 2024, which contradicts the ground truth claim that freight volumes were essentially stable/flat. Although the context supports the operating revenue portion being essentially flat/slightly lower, it conflicts with the ground truth on the freight volume trend.",
+      "raw_judge_response": "{\n  \"context_quality\": \"INCORRECT_INFO\",\n  \"evidence_text\": \"**Conclusion:** In the most recent year (fiscal 2024), Norfolk Southern's freight volumes rose while operating revenue was essentially flat — slightly lower — as higher volume was offset by lower revenue per unit.\\n\\n- Total units: 7,056.8 thousand vs. 6,744.4 thousand, up 5% (calculated +4.6%).\",\n  \"reasoning\": \"The context explicitly states that freight volumes rose 5% in fiscal 2024, which contradicts the ground truth claim that freight volumes were essentially stable/flat. Although the context supports the operating revenue portion being essentially flat/slightly lower, it conflicts with the ground truth on the freight volume trend.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-04",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Overall, Norfolk Southern’s revenues trended down from 2022 to 2024 while traffic volumes fell in 2023 and then recovered in 2024. Revenue was essentially flat in 2024 but lower than 2022, and volume growth in 2024 was offset by lower revenue per unit. ... Revenue per unit: $1,865 in 2022, $1,802 in 2023 (down 3%), and $1,718 in 2024 (down 5%).",
+      "reasoning": "The context provides relevant evidence supporting the revenue and traffic trend: revenue was essentially flat in 2024, traffic volumes fell in 2023 and recovered in 2024, and revenue per unit declined in 2024. This aligns with the ground truth's conclusion of roughly stable recent revenue and volume/yield pressure, even though it uses traffic units rather than revenue ton-miles.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Overall, Norfolk Southern’s revenues trended down from 2022 to 2024 while traffic volumes fell in 2023 and then recovered in 2024. Revenue was essentially flat in 2024 but lower than 2022, and volume growth in 2024 was offset by lower revenue per unit. ... Revenue per unit: $1,865 in 2022, $1,802 in 2023 (down 3%), and $1,718 in 2024 (down 5%).\",\n  \"reasoning\": \"The context provides relevant evidence supporting the revenue and traffic trend: revenue was essentially flat in 2024, traffic volumes fell in 2023 and recovered in 2024, and revenue per unit declined in 2024. This aligns with the ground truth's conclusion of roughly stable recent revenue and volume/yield pressure, even though it uses traffic units rather than revenue ton-miles.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-05",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Norfolk Southern’s operating efficiency improved in 2024: its railway operating ratio fell to **66.4%** from **76.5%** in 2023, a **10.1 percentage-point improvement** (a lower ratio means operating revenues are less consumed by expenses). On an adjusted basis, the ratio improved to **65.8%** from **67.4%**, a **1.6-point improvement**. The 2024 result reflected a 13% reduction in railway operating expenses, including lower Eastern Ohio Incident costs and $433 million of gains on railway-line sales, while revenue was roughly flat.",
+      "reasoning": "The context directly states that operating efficiency improved in 2024, with the railway operating ratio falling significantly from 76.5% to 66.4%, and explains this was driven by lower operating expenses relative to roughly flat revenue. This aligns with the ground truth answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Norfolk Southern’s operating efficiency improved in 2024: its railway operating ratio fell to **66.4%** from **76.5%** in 2023, a **10.1 percentage-point improvement** (a lower ratio means operating revenues are less consumed by expenses). On an adjusted basis, the ratio improved to **65.8%** from **67.4%**, a **1.6-point improvement**. The 2024 result reflected a 13% reduction in railway operating expenses, including lower Eastern Ohio Incident costs and $433 million of gains on railway-line sales, while revenue was roughly flat.\",\n  \"reasoning\": \"The context directly states that operating efficiency improved in 2024, with the railway operating ratio falling significantly from 76.5% to 66.4%, and explains this was driven by lower operating expenses relative to roughly flat revenue. This aligns with the ground truth answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-06",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "2024 diesel consumption was 373 million gallons, down from 377 million in 2023 and 376 million in 2022—a roughly 1% year-over-year reduction in physical volume exposure. Locomotive fuel prices were down 15% in 2024, reducing fuel expense by $159 million; in 2023 prices were down 20%, reducing expense by $275 million. This shows realized cost exposure remains significant and price-sensitive. Fuel surcharge revenues fell to $962 million in 2024 from $1.2 billion in 2023, primarily due to fuel commodity price fluctuations, so lower fuel costs were accompanied by lower surcharge recovery.",
+      "reasoning": "The context provides direct evidence that fuel expense declined in 2024 due to lower diesel prices and slightly lower fuel consumption, which supports the ground truth that fuel cost pressure eased and near-term commodity cost risk was reduced. Although it notes the structural mitigation was unchanged and hedging sensitivity was not disclosed, the provided facts align with the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"2024 diesel consumption was 373 million gallons, down from 377 million in 2023 and 376 million in 2022—a roughly 1% year-over-year reduction in physical volume exposure. Locomotive fuel prices were down 15% in 2024, reducing fuel expense by $159 million; in 2023 prices were down 20%, reducing expense by $275 million. This shows realized cost exposure remains significant and price-sensitive. Fuel surcharge revenues fell to $962 million in 2024 from $1.2 billion in 2023, primarily due to fuel commodity price fluctuations, so lower fuel costs were accompanied by lower surcharge recovery.\",\n  \"reasoning\": \"The context provides direct evidence that fuel expense declined in 2024 due to lower diesel prices and slightly lower fuel consumption, which supports the ground truth that fuel cost pressure eased and near-term commodity cost risk was reduced. Although it notes the structural mitigation was unchanged and hedging sensitivity was not disclosed, the provided facts align with the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-07",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Conclusion: Profitability improved sharply in 2024 versus 2023, but the supplied evidence does not include revenue values, so operating and net margins cannot be calculated or compared. The evidence also does not identify the explicit drivers of the change.\n- Operating income: $4,071M in 2024 vs $2,851M in 2023 vs $4,809M in 2022 (fact ID 855259, 855250, 855238). That is +$1,220M (+42.8%) in 2024 vs 2023, after a -$1,958M (-40.7%) decline in 2023 vs 2022.\n- Net income: $2,622M in 2024 vs $1,827M in 2023 vs $3,270M in 2022 (fact ID 854482, 854469, 854451). That is +$795M (+43.5%) in 2024 vs 2023, after a -$1,443M (-44.1%) decline in 2023 vs 2022.",
+      "reasoning": "The context provides supporting evidence that profitability improved sharply in 2024 versus 2023, with large increases in operating income and net income. This aligns with the ground truth that profitability improved noticeably. However, it does not provide revenue, margin levels, operating ratio, or the cost-control drivers, so it only partially supports the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Conclusion: Profitability improved sharply in 2024 versus 2023, but the supplied evidence does not include revenue values, so operating and net margins cannot be calculated or compared. The evidence also does not identify the explicit drivers of the change.\\n- Operating income: $4,071M in 2024 vs $2,851M in 2023 vs $4,809M in 2022 (fact ID 855259, 855250, 855238). That is +$1,220M (+42.8%) in 2024 vs 2023, after a -$1,958M (-40.7%) decline in 2023 vs 2022.\\n- Net income: $2,622M in 2024 vs $1,827M in 2023 vs $3,270M in 2022 (fact ID 854482, 854469, 854451). That is +$795M (+43.5%) in 2024 vs 2023, after a -$1,443M (-44.1%) decline in 2023 vs 2022.\",\n  \"reasoning\": \"The context provides supporting evidence that profitability improved sharply in 2024 versus 2023, with large increases in operating income and net income. This aligns with the ground truth that profitability improved noticeably. However, it does not provide revenue, margin levels, operating ratio, or the cost-control drivers, so it only partially supports the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-08",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Operating efficiency and profitability improved sharply in 2024 versus 2023, despite essentially flat revenue. ... Derived operating margin: 33.6% vs. 23.5%; implied operating ratio improved to about 66.4% from 76.6%, a roughly 10.1 percentage-point improvement. ... Conclusion: Norfolk Southern became materially more efficient and profitable in 2024, with operating income and net income rising by more than 40% on slightly lower revenue.",
+      "reasoning": "The context directly supports the ground truth by stating that operating efficiency and profitability improved sharply, with the operating ratio improving significantly from 76.6% to about 66.4% and profitability metrics rising year-over-year.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Operating efficiency and profitability improved sharply in 2024 versus 2023, despite essentially flat revenue. ... Derived operating margin: 33.6% vs. 23.5%; implied operating ratio improved to about 66.4% from 76.6%, a roughly 10.1 percentage-point improvement. ... Conclusion: Norfolk Southern became materially more efficient and profitable in 2024, with operating income and net income rising by more than 40% on slightly lower revenue.\",\n  \"reasoning\": \"The context directly supports the ground truth by stating that operating efficiency and profitability improved sharply, with the operating ratio improving significantly from 76.6% to about 66.4% and profitability metrics rising year-over-year.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-09",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Norfolk Southern both increased core capital investment modestly and completed a major asset acquisition in 2024. ... On March 15, 2024, it completed the purchase of the 337-mile Cincinnati Southern Railway line ... for $1.7 billion. ... Total property additions were $4,024 million in 2024 vs. $2,349 million in 2023, but the 2024 total includes $1,643 million for the CSR acquisition. Excluding CSR acquisition amounts, property additions were $2,381 million in 2024 vs. $2,327 million in 2023, an increase of about 2.3%.",
+      "reasoning": "The context directly supports the ground truth by confirming both a major 2024 acquisition (the 337-mile Cincinnati Southern Railway line for $1.7 billion) and higher reported property additions/capital investment in 2024, while noting the underlying increase excluding the acquisition was modest.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Norfolk Southern both increased core capital investment modestly and completed a major asset acquisition in 2024. ... On March 15, 2024, it completed the purchase of the 337-mile Cincinnati Southern Railway line ... for $1.7 billion. ... Total property additions were $4,024 million in 2024 vs. $2,349 million in 2023, but the 2024 total includes $1,643 million for the CSR acquisition. Excluding CSR acquisition amounts, property additions were $2,381 million in 2024 vs. $2,327 million in 2023, an increase of about 2.3%.\",\n  \"reasoning\": \"The context directly supports the ground truth by confirming both a major 2024 acquisition (the 337-mile Cincinnati Southern Railway line for $1.7 billion) and higher reported property additions/capital investment in 2024, while noting the underlying increase excluding the acquisition was modest.\"\n}"
+    },
+    {
+      "question_id": "FQA-702165-10",
+      "company_cik": "702165",
+      "status": "SCORED",
+      "context_quality": "INCORRECT_INFO",
+      "evidence_text": "Interest-rate risk trended slightly lower, while financing risk was mixed: near-term refinancing needs rose but liquidity facilities remained ample and largely undrawn. ... At both Dec. 31, 2023 and Dec. 31, 2024, Norfolk Southern reported no outstanding debt subject to interest-rate fluctuations. The estimated fair-value increase from a one-percentage-point rate decline fell from ~$1.7 billion at 2023 year-end to ~$1.5 billion at 2024 year-end, indicating modestly lower fixed-rate market-risk sensitivity ... 2024 results were pressured by higher interest expense on debt ...",
+      "reasoning": "The context supports higher interest expense and somewhat less favorable financing conditions, but it explicitly states that interest-rate risk trended slightly lower and that fixed-rate market-risk sensitivity declined. This directly contradicts the ground truth claim that interest-related risk increased and that sensitivity to interest rates was greater.",
+      "raw_judge_response": "{\n  \"context_quality\": \"INCORRECT_INFO\",\n  \"evidence_text\": \"Interest-rate risk trended slightly lower, while financing risk was mixed: near-term refinancing needs rose but liquidity facilities remained ample and largely undrawn. ... At both Dec. 31, 2023 and Dec. 31, 2024, Norfolk Southern reported no outstanding debt subject to interest-rate fluctuations. The estimated fair-value increase from a one-percentage-point rate decline fell from ~$1.7 billion at 2023 year-end to ~$1.5 billion at 2024 year-end, indicating modestly lower fixed-rate market-risk sensitivity ... 2024 results were pressured by higher interest expense on debt ...\",\n  \"reasoning\": \"The context supports higher interest expense and somewhat less favorable financing conditions, but it explicitly states that interest-rate risk trended slightly lower and that fixed-rate market-risk sensitivity declined. This directly contradicts the ground truth claim that interest-related risk increased and that sensitivity to interest rates was greater.\"\n}"
+    }
+  ],
+  "per_company": {
+    "1640147": {
+      "expected_questions": 9,
+      "missing_predictions": 0,
+      "empty_answers": 0,
+      "correct_info": 9,
+      "incorrect_info": 0,
+      "insufficient_info": 0,
+      "api_failed": 0,
+      "evaluation_complete": true,
+      "support_percentage": 100.0,
+      "incorrect_percentage": 0.0,
+      "insufficient_percentage": 0.0,
+      "api_failed_percentage": 0.0
+    },
+    "1682852": {
+      "expected_questions": 10,
+      "missing_predictions": 0,
+      "empty_answers": 0,
+      "correct_info": 10,
+      "incorrect_info": 0,
+      "insufficient_info": 0,
+      "api_failed": 0,
+      "evaluation_complete": true,
+      "support_percentage": 100.0,
+      "incorrect_percentage": 0.0,
+      "insufficient_percentage": 0.0,
+      "api_failed_percentage": 0.0
+    },
+    "1373715": {
+      "expected_questions": 8,
+      "missing_predictions": 0,
+      "empty_answers": 0,
+      "correct_info": 6,
+      "incorrect_info": 2,
+      "insufficient_info": 0,
+      "api_failed": 0,
+      "evaluation_complete": true,
+      "support_percentage": 75.0,
+      "incorrect_percentage": 25.0,
+      "insufficient_percentage": 0.0,
+      "api_failed_percentage": 0.0
+    },
+    "702165": {
+      "expected_questions": 10,
+      "missing_predictions": 0,
+      "empty_answers": 0,
+      "correct_info": 8,
+      "incorrect_info": 2,
+      "insufficient_info": 0,
+      "api_failed": 0,
+      "evaluation_complete": true,
+      "support_percentage": 80.0,
+      "incorrect_percentage": 20.0,
+      "insufficient_percentage": 0.0,
+      "api_failed_percentage": 0.0
+    }
+  },
+  "average_support_percentage": 88.75
+}

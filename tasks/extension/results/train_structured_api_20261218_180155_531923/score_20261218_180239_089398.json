@@ -1,0 +1,66 @@
+{
+  "split": "train",
+  "source_question_count": 37,
+  "subset_evaluation": true,
+  "mode": "judge_api",
+  "model_calls": 3,
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "expected_questions": 3,
+  "missing_predictions": 0,
+  "empty_answers": 0,
+  "correct_info": 3,
+  "incorrect_info": 0,
+  "insufficient_info": 0,
+  "api_failed": 0,
+  "evaluation_complete": true,
+  "support_percentage": 100.0,
+  "incorrect_percentage": 0.0,
+  "insufficient_percentage": 0.0,
+  "api_failed_percentage": 0.0,
+  "results": [
+    {
+      "question_id": "FQA-1640147-01",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake’s major strategic initiative is to advance and expand the **AI Data Cloud** to drive future growth. ... “We intend to invest in our business to advance the AI Data Cloud through the adoption of our platform” ... future growth is “increasingly dependent on our ability to increase consumption of our platform by building and expanding the AI Data Cloud” ... Supporting actions included growth strategies focused on acquiring new customers, expanding within the existing customer base, and advancing AI Data Cloud offerings such as Snowpark, Snowflake Marketplace, and Snowflake Cortex AI. Snowflake also acquired Datavolo, Inc. ... for multimodal data pipelines for enterprise AI",
+      "reasoning": "The context identifies Snowflake's major strategic initiative as advancing and expanding the AI Data Cloud and cites supporting investments and AI-focused offerings such as Snowpark and Snowflake Cortex AI, which aligns with the ground truth's emphasis on AI-enabled products and driving consumption.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake’s major strategic initiative is to advance and expand the **AI Data Cloud** to drive future growth. ... “We intend to invest in our business to advance the AI Data Cloud through the adoption of our platform” ... future growth is “increasingly dependent on our ability to increase consumption of our platform by building and expanding the AI Data Cloud” ... Supporting actions included growth strategies focused on acquiring new customers, expanding within the existing customer base, and advancing AI Data Cloud offerings such as Snowpark, Snowflake Marketplace, and Snowflake Cortex AI. Snowflake also acquired Datavolo, Inc. ... for multimodal data pipelines for enterprise AI\",\n  \"reasoning\": \"The context identifies Snowflake's major strategic initiative as advancing and expanding the AI Data Cloud and cites supporting investments and AI-focused offerings such as Snowpark and Snowflake Cortex AI, which aligns with the ground truth's emphasis on AI-enabled products and driving consumption.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-02",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake’s revenue footprint is becoming more international... Its cloud footprint remains multi-cloud on AWS, Azure, and GCP, with 47 regional deployments... International revenue: $864.7M vs $640.0M, up ~35.1%, faster than U.S. growth. International share rose to ~23.8% from ~22.8%... The platform is available on three major public clouds across 47 regional deployments worldwide, generally interconnected... Growth strategy explicitly calls for continued investment in sales/marketing, R&D, customer support, and public-cloud deployments across EMEA, APJ, and Latin America.",
+      "reasoning": "The context supports the ground truth by showing increasing international revenue share, a multi-cloud footprint across AWS, Azure, and GCP, 47 regional deployments, and stated investment in public-cloud deployments across EMEA, APJ, and Latin America. Although it notes the prior-year deployment count is unavailable, the provided information is consistent with and supports the answer.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake’s revenue footprint is becoming more international... Its cloud footprint remains multi-cloud on AWS, Azure, and GCP, with 47 regional deployments... International revenue: $864.7M vs $640.0M, up ~35.1%, faster than U.S. growth. International share rose to ~23.8% from ~22.8%... The platform is available on three major public clouds across 47 regional deployments worldwide, generally interconnected... Growth strategy explicitly calls for continued investment in sales/marketing, R&D, customer support, and public-cloud deployments across EMEA, APJ, and Latin America.\",\n  \"reasoning\": \"The context supports the ground truth by showing increasing international revenue share, a multi-cloud footprint across AWS, Azure, and GCP, 47 regional deployments, and stated investment in public-cloud deployments across EMEA, APJ, and Latin America. Although it notes the prior-year deployment count is unavailable, the provided information is consistent with and supports the answer.\"\n}"
+    },
+    {
+      "question_id": "FQA-1640147-03",
+      "company_cik": "1640147",
+      "status": "SCORED",
+      "context_quality": "CORRECT_INFO",
+      "evidence_text": "Snowflake’s equity-based compensation and public listing create a stock-price feedback loop: public-market volatility can reduce the perceived value of employee equity, forcing more equity or cash compensation and dilution; conversely, equity awards, future share issuance, and public-market sales can pressure the stock price. The 10-K also flags compensation-expense volatility from liability-classified awards and securities-litigation risk. ... Stock-based compensation, net of capitalized amounts, was 41% of revenue in fiscal 2025 and 42% in fiscal 2024, and is expected to remain substantial. ... Thus stock-price and volatility changes can change reported compensation expense. ... The 10-K says the stock price “has been and may continue to be highly volatile,” citing broad market/industry fluctuations, technology-stock volatility, and securities class-action litigation risk.",
+      "reasoning": "The context directly supports the ground truth by describing significant stock-price volatility risk arising from Snowflake’s heavy reliance on equity-based compensation and its public listing, including effects on compensation expense, dilution, and shareholder value.",
+      "raw_judge_response": "{\n  \"context_quality\": \"CORRECT_INFO\",\n  \"evidence_text\": \"Snowflake’s equity-based compensation and public listing create a stock-price feedback loop: public-market volatility can reduce the perceived value of employee equity, forcing more equity or cash compensation and dilution; conversely, equity awards, future share issuance, and public-market sales can pressure the stock price. The 10-K also flags compensation-expense volatility from liability-classified awards and securities-litigation risk. ... Stock-based compensation, net of capitalized amounts, was 41% of revenue in fiscal 2025 and 42% in fiscal 2024, and is expected to remain substantial. ... Thus stock-price and volatility changes can change reported compensation expense. ... The 10-K says the stock price “has been and may continue to be highly volatile,” citing broad market/industry fluctuations, technology-stock volatility, and securities class-action litigation risk.\",\n  \"reasoning\": \"The context directly supports the ground truth by describing significant stock-price volatility risk arising from Snowflake’s heavy reliance on equity-based compensation and its public listing, including effects on compensation expense, dilution, and shareholder value.\"\n}"
+    }
+  ],
+  "per_company": {
+    "1640147": {
+      "expected_questions": 3,
+      "missing_predictions": 0,
+      "empty_answers": 0,
+      "correct_info": 3,
+      "incorrect_info": 0,
+      "insufficient_info": 0,
+      "api_failed": 0,
+      "evaluation_complete": true,
+      "support_percentage": 100.0,
+      "incorrect_percentage": 0.0,
+      "insufficient_percentage": 0.0,
+      "api_failed_percentage": 0.0
+    }
+  },
+  "average_support_percentage": 100.0
+}

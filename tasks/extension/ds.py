@@ -14,9 +14,10 @@ WORK = HERE / "FinanceQA" / "agent_workspace"
 OUT = WORK / "outputs"
 REPORTS = WORK.parent / "evaluation_outputs"
 sys.path.insert(0, str(WORK))
-from agent import http_error_detail, load_env
+from agent import load_env
 
 URL = "https://api.deepseek.com"
+OPENROUTER = "https://openrouter.ai/api/v1"
 MODELS = ("deepseek-flash", "deepseek-v4-flash", "deepseek-chat")
 
 
@@ -42,18 +43,18 @@ def normalize_key(raw):
     return key
 
 
-def prompt_key(dialog):
+def prompt_key(dialog, provider="DeepSeek"):
     if not dialog:
         if not sys.stdin.isatty():
             raise SystemExit("请在交互式终端运行，或使用 --key-dialog。")
-        return getpass.getpass("粘贴 DeepSeek API Key 后回车（不显示输入）: ")
+        return getpass.getpass(f"粘贴 {provider} API Key 后回车（不显示输入）: ")
     import tkinter as tk
     from tkinter import simpledialog
     root = tk.Tk()
     root.withdraw()
     try:
         return simpledialog.askstring(
-            "FinanceQA · DeepSeek", "请粘贴完整的 DeepSeek API Key，看到星号后点击确定。\n仅用于本次运行，不保存到文件。",
+            f"FinanceQA · {provider}", f"请粘贴完整的 {provider} API Key，看到星号后点击确定。\n仅用于本次运行，不保存到文件。",
             show="*", parent=root)
     finally:
         root.destroy()
@@ -66,7 +67,7 @@ def available_model(key, preferred, fixed=False):
         with urlopen(request, timeout=20) as response:
             ids = {row["id"] for row in json.load(response)["data"]}
     except HTTPError as exc:
-        raise SystemExit("DeepSeek /models 请求失败，" + http_error_detail(exc, key)) from None
+        raise SystemExit(f"DeepSeek /models 请求失败，HTTP {exc.code}") from None
     except (URLError, TimeoutError, KeyError, TypeError, ValueError) as exc:
         raise SystemExit(f"DeepSeek /models 查询失败（{type(exc).__name__}），尚未作答。") from None
     if preferred in ids:
@@ -101,7 +102,7 @@ def evaluate(run, score):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="DeepSeek 作答与独立评测，均按 API 用量计费。")
+    parser = argparse.ArgumentParser(description="DeepSeek / OpenRouter 作答与独立评测，均按 API 用量计费。")
     parser.add_argument("stage", choices=["pilot", "flat", "structured", "enhanced", "test", "score"],
                         help="pilot 试跑 3 题，flat/structured/enhanced 各跑 37 题，test 正式 19 题，score 仅重新评分")
     parser.add_argument("target", nargs="?", help="test 后指定 flat、structured 或 enhanced，score 后指定运行目录名")
@@ -124,16 +125,22 @@ def main():
         parser.error("本阶段不需要额外参数。")
 
     load_env()
-    # Use only DeepSeek for both roles, even if another provider is configured.
-    model = os.getenv("LLM_MODEL", MODELS[0])
-    if os.getenv("LLM_BASE_URL", URL).rstrip("/") != URL or model not in MODELS:
-        parser.error("请检查 .env 和环境变量中的 DeepSeek 地址与模型名。")
+    base = os.getenv("LLM_BASE_URL", URL).rstrip("/")
+    if base not in (URL, OPENROUTER):
+        parser.error("LLM_BASE_URL must be https://api.deepseek.com or https://openrouter.ai/api/v1")
+    router = base == OPENROUTER
+    provider = "OpenRouter" if router else "DeepSeek"
+    model = os.getenv("LLM_MODEL", "" if router else MODELS[0])
+    if not model or (not router and model not in MODELS):
+        parser.error("Set LLM_MODEL for " + provider)
     fixed = args.stage in ("score", "test")
     if args.stage == "score":
+        if router and model != read(run / "config.json")["model"]:
+            parser.error("LLM_MODEL differs from the saved run")
         model = read(run / "config.json")["model"]
-        if model not in MODELS:
+        if not router and model not in MODELS:
             parser.error("该批次不是当前脚本支持的 DeepSeek 模型。")
-    elif args.stage != "pilot":
+    elif not router and args.stage != "pilot":
         # Keep the same model as the last successfully evaluated train run.
         for report in sorted(REPORTS.glob("train_*_api_*/score_*.json"),
                              key=lambda p: p.stat().st_mtime, reverse=True):
@@ -142,22 +149,23 @@ def main():
                 model = result["judge_model"]
                 fixed = True
                 break
-    print("DeepSeek 将收到提问和工具证据。独立评分会发送问题、参考答案及预测，按量计费。", flush=True)
-    preset = os.getenv("DEEPSEEK_API_KEY") or os.getenv("LLM_API_KEY")
+    print(f"{provider} 将收到提问和工具证据。独立评分会发送问题、参考答案及预测，按量计费。", flush=True)
+    preset = os.getenv("LLM_API_KEY") or (None if router else os.getenv("DEEPSEEK_API_KEY"))
     dialog = args.key_dialog
     while True:
         try:
-            key = normalize_key(prompt_key(dialog) if dialog or not preset else preset)
+            key = normalize_key(prompt_key(dialog, provider) if dialog or not preset else preset)
             break
         except ValueError as exc:
             print(f"{exc} 未调用 API。", flush=True)
             if os.name != "nt" and not dialog:
                 raise SystemExit("请检查密钥输入。") from None
             dialog = True
-    model = available_model(key, model, fixed=fixed)
+    if not router:
+        model = available_model(key, model, fixed=fixed)
     print(f"作答及评测模型 {model}", flush=True)
     for role in ("LLM", "JUDGE"):
-        os.environ.update({role + "_BASE_URL": URL, role + "_MODEL": model, role + "_API_KEY": key})
+        os.environ.update({role + "_BASE_URL": base, role + "_MODEL": model, role + "_API_KEY": key})
 
     if args.stage != "score":
         split = "test" if args.stage == "test" else "train"

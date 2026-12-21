@@ -76,6 +76,18 @@ class CompanyTools:
             (self.cik,))]
         q = query.strip().lower()
         preferred = ALIASES.get(q, [])
+        if self.mode == "enhanced":
+            if "deferred revenue" in q or "contract liability" in q:
+                preferred = ["ContractWithCustomerLiabilityCurrent", "ContractWithCustomerLiabilityNoncurrent",
+                             "DeferredRevenueCurrent", "DeferredRevenueNoncurrent"]
+            elif "contract" in q and "asset" in q:
+                preferred = ["ContractWithCustomerAssetNetCurrent", "ContractWithCustomerAssetNetNoncurrent"]
+            elif q in ("total revenue", "operating revenues", "railway operating revenues"):
+                preferred = ALIASES["revenue"]
+            names = [r[0] for r in self.db.execute("""SELECT DISTINCT fact_name FROM financial_facts
+                WHERE cik=? AND form_type='10-K' AND fact_value IS NOT NULL
+                AND end_date IN (SELECT report_date FROM filings WHERE cik=? AND form='10-K')
+                AND (frame IS NULL OR frame NOT GLOB '*Q[1-4]')""", (self.cik, self.cik))]
         words = re.findall("[a-z]+", q)
         def score(tag):
             if tag in preferred:
@@ -98,4 +110,5 @@ class CompanyTools:
         return output
 
     def search_filing(self, query, year=None, section=None):
-        return search(self.index, self.cik, query, year, section if self.mode == "structured" else None)
+        return search(self.index, self.cik, query, year, None if self.mode == "flat" else section,
+                      enhanced=self.mode == "enhanced")

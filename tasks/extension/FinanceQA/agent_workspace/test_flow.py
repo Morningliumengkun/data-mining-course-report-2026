@@ -56,6 +56,24 @@ class FlowTests(unittest.TestCase):
         now = CompanyTools(self.db, self.index, "1373715", "structured")
         self.assertTrue(now.search_filing("subscriptions", 2024, "7"))
 
+    def test_enhanced_deferred_revenue(self):
+        # The ServiceNow example in the report uses the same index as Structured.
+        plain = CompanyTools(self.db, self.index, "1373715", "structured")
+        enhanced = CompanyTools(self.db, self.index, "1373715", "enhanced")
+        query = "contract assets contract liabilities deferred revenue"
+        old = plain.search_filing(query, 2024)
+        new = enhanced.search_filing(query, 2024)
+        self.assertEqual(old[:4], new[:4])
+        self.assertEqual(len(new), 5)
+        self.assertEqual((new[-1]["chunk"], new[-1]["neighbor_of"]), (1017, 1016))
+        self.assertEqual(new[-1]["section"], new[0]["section"])
+        self.assertEqual(new[-1]["file"], new[0]["file"])
+        tags = enhanced.find_metrics("deferred revenue")
+        self.assertEqual(tags[:2], ["ContractWithCustomerLiabilityCurrent",
+                                    "ContractWithCustomerLiabilityNoncurrent"])
+        self.assertNotIn("DeferredRevenueCurrent", tags)
+        self.assertTrue(all(enhanced.get_facts(tag) for tag in tags))
+
     def test_chat_http_roundtrip(self):
         env = dict(LLM_MODEL="simulation", LLM_API_KEY="", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
         questions = json.loads((ROOT / "train/questions.json").read_text(encoding="utf-8"))

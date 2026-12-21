@@ -14,7 +14,7 @@
 训练特征的尺度存在差异：第二维标准差约 0.174，其余维约 1。
 第二、三、六维偏度分别约 8.22、2.65、3.98，存在明显长尾，最大非对角绝对相关系数约 0.734。
 据此，本文先统一特征尺度，再采用能够刻画局部正常分布的近邻模型，并与全局距离、密度和隔离方法比较。
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{tasks/task4-thyroid/figures/normal_features.png}
 \Description{Histograms of six normal training features, with logarithmic count axes showing skew and tails.}
@@ -68,7 +68,7 @@ RBF One-Class SVM 使用 $\nu=0.05$、\texttt{gamma=scale}；
 测试集有正常 1,839 条、患病 94 条，患病比例为 4.86\%。
 以患病为正类，采用 ROC-AUC 和 AP 评价异常排序，以精确率、召回率、F1 和特异度评价阈值判定。平衡准确率取召回率与特异度的均值。由于全判正常即可达到 95.14\% 准确率，本文重点考察疾病检出与误报的权衡；AP 的随机排序参考水平为 0.0486。
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{相同正常校准原则下的测试比较，主阈值 $\alpha=0.05$}
 \label{tab:task4-models}
@@ -93,7 +93,7 @@ GMM & 0.9745 & 0.8258 & 0.9468 & 0.6014\\
 表~\ref{tab:task4-models} 中，多尺度近邻与单尺度近邻的 AUC、AP 接近，误报数由 112 降至 102，F1 从 0.6034 提高到 0.6246，多尺度融合的主要收益体现在阈值判定。
 边缘尾部分数 AP 更高，提示该数据存在强烈的单维尾部异常；Mahalanobis 的固定阈值 F1 更高，但召回率较低。
 各方法分别在排序、召回率与误报控制方面表现出不同优势。
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{tasks/task4-thyroid/figures/ranking.png}
 \Description{ROC and precision-recall curves for all nine prespecified anomaly detectors.}
@@ -104,7 +104,7 @@ GMM & 0.9745 & 0.8258 & 0.9468 & 0.6014\\
 \paragraph{主模型混淆矩阵与阈值权衡}
 主模型 $TP=89,FN=5,FP=102,TN=1737$，召回率 94.68\%、特异度 94.45\%、精确率 46.60\%、F1 为 0.6246、平衡准确率 94.57\%。
 主设置在检出 89 个患病样本的同时产生 102 个误报。测试集中正常样本约为患病样本的 19.6 倍，5.55\% 的正常误报率仍形成较多预警，因此精确率低于召回率。
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{主模型预设阈值敏感性。更小 $\alpha$ 意味更严格的异常判定}
 \label{tab:task4-threshold}
@@ -122,7 +122,7 @@ $\alpha$ & 精确率 & 召回率 & F1 & FP/FN\\
 \end{table}
 表~\ref{tab:task4-threshold} 表明更严格阈值能提高精确率和 F1，但也增加漏判。
 $\alpha=0.01$ 时，F1 为 0.7349、误报降至 42 个，但漏判增至 15 个；主设置 $\alpha=0.05$ 的漏判为 5 个，体现了以召回率为重点的操作点选择。
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{tasks/task4-thyroid/figures/decisions.png}
 \Description{Primary model score distributions, confusion matrix, and threshold sensitivity of precision, recall, specificity and F1.}

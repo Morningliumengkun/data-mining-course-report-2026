@@ -23,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Train-only smoke test with simulated model")
     parser.add_argument("--split", choices=["train", "test"], default="train")
-    parser.add_argument("--mode", choices=["structured", "flat"], default="structured")
+    parser.add_argument("--mode", choices=["structured", "flat", "enhanced"], default="structured")
     parser.add_argument("--limit", type=int, help="First N train questions")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild the local filing index")
     args = parser.parse_args()

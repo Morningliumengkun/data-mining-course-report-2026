@@ -14,3 +14,10 @@
 .idea/
 .vscode/
 .DS_Store
+
+# Local course notes
+/课程报告模板使用说明.md
+/项目检查清单.md
+
+# Extracted course images used by the README commands
+/asset/task1-clustering/unpack/

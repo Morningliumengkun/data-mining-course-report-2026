@@ -25,7 +25,7 @@
 按时间排序去重，以原始行的 70\%、85\% 位置（零起始索引 18,339、22,269）为边界，按目标时间划分集合，见表~\ref{tab:task3-split}。
 验证集用于超参数、早停和模型选择，测试集仅作最终评估。
 样本按目标时刻归属集合，边界处的输入窗口保留此前的历史观测。
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{任务三按目标时间划分的数据集}
 \label{tab:task3-split}
@@ -92,7 +92,7 @@
  R^2&=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}.
 \end{align}
 采用 RMSE 选择模型，并用 MAE 与 $R^2$ 补充评价。表~\ref{tab:task3-results} 汇总各类模型及最终特征模型的结果；验证列对应原 15\% 验证段，最终配置由下述三折验证确定。
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{测试结果与对应验证误差，误差单位 ppm}
 \label{tab:task3-results}
@@ -115,7 +115,7 @@ HGB（特征） & \textbf{2.6288} & 1.8296 & \textbf{3.3159} & \textbf{0.9804}\\
 
 \paragraph{滚动验证与消融}
 保持 HGB 的其余参数一致，分别比较完整窗口、仅历史 CO$_2$、仅最后一点、直接预测浓度与增量预测，并检验特征构建、迭代次数和突变赋权。
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{三折滚动验证消融。汇总 RMSE 为选择依据；单位 ppm}
 \label{tab:task3-ablation}
@@ -144,7 +144,7 @@ HGB（特征） & \textbf{2.6288} & 1.8296 & \textbf{3.3159} & \textbf{0.9804}\\
 15 叶派生特征模型取得最低汇总验证 RMSE，故选为最终模型。
 分折结果显示，新增特征在第二、三折改善较明显，首折则由原始窗口模型取得更低误差。
 将迭代次数增加至 300 或对突变样本加倍赋权，均未进一步降低汇总验证 RMSE，因此保留 150 次迭代和等权训练。
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/rolling_ablation.png}
 \Description{Three expanding-window validation folds compare ten predeclared forecasting configurations.}
@@ -156,7 +156,7 @@ HGB（特征） & \textbf{2.6288} & 1.8296 & \textbf{3.3159} & \textbf{0.9804}\\
 滚动验证选出的 15 叶 HGB 在测试集的 MAE 为 1.8296 ppm、RMSE 为 3.3159 ppm、$R^2=0.9804$，有符号偏差为 $-0.1833$ ppm。
 相对持久性基线 RMSE 降低 5.47\%、MAE 降低 6.21\%；相对原始窗口 HGB，RMSE 降低约 0.44\%，MAE 则略升约 0.14\%。
 窗口特征主要降低较大的预测误差，MAE 与原始窗口模型基本持平。
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{tasks/task3-forecasting/figures/improved_forecast.png}
 \Description{Observed CO2 and the rolling-validation-selected model over the test period and its first 288 targets.}

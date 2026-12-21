@@ -209,7 +209,7 @@ FN表示异常图片被漏检为正常。
 
 实验结果见表~\ref{tab:task2-results}。
 
-\begin{table*}[t]
+\begin{table*}[!tp]
 \centering
 \caption{两轮实验的测试结果。
 指标取值范围均为0至1；
@@ -252,10 +252,11 @@ zipper & AUROC及验证损失
 这些记录表明，仅依据AUROC是否提高，
 可能忽略分数数值与真实标签之间拟合程度的进一步变化。
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics
+\includegraphics[width=.78\textwidth]
 {tasks/task2-image-anomaly/figures/01_training_curves.pdf}
+\Description{榛子与拉链模型的训练损失、验证损失和验证集 AUROC 随训练轮次变化，虚线标出第 15 和第 21 轮。}
 \caption{第二轮实验的训练曲线。
 虚线表示最终选中的模型轮次。
 AUROC不变时，验证损失仍可能变化。}
@@ -268,10 +269,11 @@ AUROC不变时，验证损失仍可能变化。}
 这些结果反映出较好的异常排序能力，
 但不能替代固定阈值下的误报与漏检分析。
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics
+\includegraphics[width=.78\textwidth]
 {tasks/task2-image-anomaly/figures/02_roc_pr_curves.pdf}
+\Description{榛子与拉链的测试集 ROC 曲线和精确率召回率曲线，两类的 AUROC 均超过 0.99。}
 \caption{第二轮实验的测试ROC与PR曲线。
 图中AP为平均精确率。}
 \label{fig:task2-rocpr}
@@ -287,10 +289,11 @@ $\left[\begin{smallmatrix}32&0\\0&15\end{smallmatrix}\right]$。
 顺序均为正常、异常，
 具体见图~\ref{fig:task2-confusion}。
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics
+\includegraphics[width=.92\textwidth]
 {tasks/task2-image-anomaly/figures/03_confusion_matrices.pdf}
+\Description{榛子模型正确识别 31 张正常图像和 15 张异常图像，误报 9 张。拉链模型正确识别全部 47 张图像。}
 \caption{第二轮实验的测试混淆矩阵。
 榛子有9张正常图片被误报；
 拉链测试图片全部分类正确。
@@ -310,16 +313,17 @@ $\left[\begin{smallmatrix}32&0\\0&15\end{smallmatrix}\right]$。
 拍摄条件或样本组成等因素造成。
 
 例如，测试集中标注为正常的
-\texttt{hazelnut/test/009.png}
+\path{hazelnut/test/009.png}
 在第二轮得到约0.9126的异常分数，
 高于阈值0.5462，因而被误报。
 不能仅据此认定原始标签有误，
 仍需结合缺陷定义与更多样本进行检查。
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics
+\includegraphics[width=.92\textwidth]
 {tasks/task2-image-anomaly/figures/04_score_distributions.pdf}
+\Description{两类图像在验证集和测试集上的分数直方图，榛子测试集有部分正常样本超过决策阈值。}
 \caption{第二轮实验的验证集与测试集异常分数分布。
 虚线为验证集选出的阈值。
 纵轴为各分数区间内的图片数量。}
@@ -346,6 +350,6 @@ $\left[\begin{smallmatrix}32&0\\0&15\end{smallmatrix}\right]$。
 因此本节将其作为探索性对照报告。
 每轮内部均未使用测试标签拟合阈值，
 但同一测试集已被重复用于结果分析，
-所以第二轮结果并非是一个完全未经开发过程接触的独立验证。
+因此仍需在新采集的图像上检验第二轮方案的泛化能力。
 
 \FloatBarrier

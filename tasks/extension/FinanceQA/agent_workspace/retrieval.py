@@ -120,7 +120,7 @@ def open_index(mode, rebuild=False):
     return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
 
 
-def search(db, cik, query, year=None, section=None):
+def search(db, cik, query, year=None, section=None, enhanced=False):
     terms = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if t not in STOP]
     if not terms:
         return []
@@ -135,4 +135,24 @@ def search(db, cik, query, year=None, section=None):
         sql += " AND section=?"
         params.append(str(section).upper().replace("ITEM", "").strip())
     rows = db.execute(sql + " ORDER BY bm25(docs), year DESC LIMIT 5", params)
-    return [dict(chunk=i, file=f, section=s, text=t) for i, f, s, t in rows]
+    hits = [dict(chunk=i, file=f, section=s, text=t) for i, f, s, t in rows]
+    if enhanced:
+        seen = {h["chunk"] for h in hits}
+        terms = set(terms)
+
+        def coverage(body):
+            return len(terms.intersection(re.findall(r"[a-z0-9]+", body.lower())))
+        best = max(1, coverage(hits[4]["text"]) if len(hits) == 5 else 0)
+        for hit in hits[:4]:
+            # An empty heading cannot establish that two chunks share a section.
+            if not hit["section"]:
+                continue
+            i = hit["chunk"]
+            for j, body in db.execute("""SELECT rowid, body FROM docs
+                    WHERE cik=? AND file=? AND section=? AND rowid IN (?,?) ORDER BY rowid""",
+                    (cik, hit["file"], hit["section"], i-1, i+1)):
+                score = coverage(body)
+                if j not in seen and score > best:
+                    best = score
+                    hits[4:] = [dict(hit, chunk=j, text=body, neighbor_of=i)]
+    return hits

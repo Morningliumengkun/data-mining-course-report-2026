@@ -1,6 +1,6 @@
 # 拓展任务二：企业财务问答 Agent 系统
 
-本项目实现基于 DeepSeek Flash 的企业财务问答 Agent。
+本项目使用 DeepSeek V4.1 Flash 完成最新一轮企业财务问答实验。
 系统根据企业 CIK 和英文问题，自主选择财务指标匹配、
 SQLite 数据库查询、企业年报检索及数值计算工具，
 结合工具返回的证据生成回答。
@@ -9,7 +9,34 @@ SQLite 数据库查询、企业年报检索及数值计算工具，
 通过训练集完成系统开发和方案选择，
 固定方法后对测试集进行独立评测。
 
-## 1. 实验结果
+## 论文主实验
+
+通过 OpenRouter 使用 `deepseek/deepseek-v4.1-flash-1214` 分别作答和评分。运行环境为 Windows、Python 3.13.18、SQLite 3.54.1、BeautifulSoup 4.13.4。作答温度为 0。
+
+| 实验 | 支持 | 矛盾 | 支持率 | 工具调用 | 作答 Token |
+|---|---:|---:|---:|---:|---:|
+| V2 预实验 | 3/3 | 0 | 100.00% | 24 | 62655 |
+| V3 完整训练集 | 33/37 | 4 | 89.19% | 255 | 451807 |
+
+V3 从头作答全部训练题，预实验不计入总数。企业平均支持率为 88.75%，准备耗时 7.84 秒，作答共 320.05 秒，平均每题 8.65 秒。148 次年报检索中有 25 次补选相邻片段，涉及 17 题。与历史 V3 相比少 1 题获支持，作答 Token 减少 5.51%。测试集 17/19 仅来自历史模型。
+
+报告仓库的 `tasks/extension/results/train_enhanced_api_20261218_180259_135568/` 保存本次完整记录及 `comparison.csv`。预实验目录为 `train_structured_api_20261218_180155_531923`。独立代码包仅提供代码与历史回放材料。
+
+## 快速离线复现
+
+进入含有本 README 的目录。报告仓库中为 `tasks/extension`，独立代码包中为 `asset/extension`。安装第 5 节环境后，将课程提供的 FinanceQA.zip 放在此目录，执行以下命令。
+
+```powershell
+python verify_offline.py
+```
+
+也可用 `python verify_offline.py --archive "课程压缩包的完整路径"`。首次运行会补齐缺少的课程文件并建立索引。修改切分代码后加 `--rebuild`。已解压数据可直接复用。无需 API 密钥，不提交正式测试，也不请求远程评分。
+
+完整核验包括三种检索方法的训练工具回放、每种方法 37 题离线模拟及官方格式检查、工具单元测试和本机 HTTP 集成测试。训练日志回放逐次使用历史参数执行真实工具，比较完整返回值的 SHA-256 摘要，保留列表顺序和 `neighbor_of` 来源字段，排除执行耗时。预期匹配数依次为 269、263、259，共 791 次。历史 V3 发生相邻补选 22 次，涉及 14 题。
+
+`train_replay.json` 只含训练题编号、工具请求和历史返回值摘要，供核验脚本使用。作答程序不加载此文件。仓库版还会将其与原始训练日志比对。独立包无需 results 目录。下文表格来自原始在线实验，离线核验不生成支持率。未找到原始冻结源码的完整快照，当前 V3 依据报告与训练日志恢复，工具回放一致不能保证模型新生成的内容逐字相同。
+
+## 1. 历史实验结果
 
 最终方案采用结构化年报检索、相邻片段筛选、
 财务指标映射及有效年度数据过滤。
@@ -54,7 +81,7 @@ V1 首次评测时有一道题的检查器响应无法解析。
 
 ## 2. 系统架构
 
-[Agent workflow](figures/01_agent_workflow.pdf)
+系统结构见课程报告第 6 节。
 
 系统提供以下四种工具。
 
@@ -78,24 +105,21 @@ extension/
 ├── README.md
 ├── environment.yml
 ├── .env.example
-├── .gitignore
 ├── ds.py
-├── report.tex
-├── references.bib
-├── figures/
-├── FinanceQA/
-│   └── agent_workspace/
-│       ├── agent.py
-│       ├── tools_qa.py
-│       ├── retrieval.py
-│       ├── run.py
-│       ├── offline.py
-│       ├── test_flow.py
-│       └── evaluate_run.py
-└── results/
+├── verify_offline.py
+├── train_replay.json
+└── FinanceQA/
+    └── agent_workspace/
+        ├── agent.py
+        ├── tools_qa.py
+        ├── retrieval.py
+        ├── run.py
+        ├── offline.py
+        ├── test_flow.py
+        └── evaluate_run.py
 ```
 
-## 4. 实验环境
+## 4. 历史在线实验环境
 
 | 项目 | 配置 |
 |---|---|
@@ -116,10 +140,9 @@ extension/
 
 ## 5. 环境安装
 
-在仓库根目录执行：
+在本 README 所在目录执行。已有 finance_qa 环境时跳过创建步骤。
 
 ```powershell
-Set-Location tasks/extension
 conda env create -f environment.yml
 conda activate finance_qa
 ```
@@ -138,13 +161,13 @@ Python 自带的 SQLite 需要支持 FTS5。
 python -c "import sqlite3; print(sqlite3.sqlite_version); sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE docs USING fts5(body)'); print('FTS5 available')"
 ```
 
-后续命令均在 tasks/extension 目录执行。
+后续命令均在本 README 所在目录执行。
 
 ## 6. 数据准备
 
 从课程提供的数据源获取 FinanceQA.zip。
 
-将压缩包放入 tasks/extension 目录，
+已运行快速离线复现命令时可跳过此步骤。手动准备时将压缩包放入本目录，
 执行以下命令：
 
 ```powershell
@@ -182,28 +205,26 @@ FinanceQA/
 
 ## 7. API 配置
 
-本实验使用 DeepSeek 官方 API。
+历史实验使用 DeepSeek 官方接口。使用 OpenRouter 时，在本目录的 .env 中设置 LLM_BASE_URL=https://openrouter.ai/api/v1、LLM_MODEL（完整模型 ID）和 LLM_API_KEY。作答与评分使用同一配置。已有同名环境变量优先。运行 python ds.py pilot 时读取配置中的密钥，加 --key-dialog 会改用弹窗输入。切换服务或模型后，结果与历史实验的可比性有限。
 
-申请地址：
-
-https://platform.deepseek.com/
+下方示例对应论文主实验。已有 .env 时请保留原文件。
 
 复制配置示例：
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 在 .env 文件中配置：
 
 ```text
-LLM_BASE_URL=https://api.deepseek.com
-LLM_MODEL=deepseek-flash
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_MODEL=deepseek/deepseek-v4.1-flash-1214
 LLM_API_KEY=
 ```
 
 可以通过密钥输入窗口临时提供 API Key，
-也可以自行配置 DEEPSEEK_API_KEY 环境变量。
+也可设置 LLM_API_KEY。DEEPSEEK_API_KEY 仅用于 DeepSeek 官方接口。
 
 请勿将含真实密钥的 .env 提交至代码仓库。
 
@@ -279,7 +300,7 @@ python ds.py test enhanced --key-dialog
 正式测试一次完成全部19道测试题，
 保存整批预测结果后进行独立评分。
 
-脚本检测到已有正式测试目录时，
+ds.py 检测到本机 outputs 下已有正式测试目录时，
 会阻止重复执行正式作答。
 
 ### 9.6 已保存预测重新评分
@@ -288,10 +309,10 @@ python ds.py test enhanced --key-dialog
 可对原预测重新评分：
 
 ```powershell
-python ds.py score <运行目录名> --key-dialog
+python ds.py score "运行目录名" --key-dialog
 ```
 
-请将 <运行目录名> 替换成实际运行目录名称。
+请将“运行目录名” 替换成实际运行目录名称。
 
 ## 10. 方法说明
 
@@ -321,9 +342,9 @@ python ds.py score <运行目录名> --key-dialog
 - 递延收入、合同负债等财务指标映射。
 - 无有效年度数据的候选指标过滤。
 
-相邻片段筛选保持最多5个检索结果的限制。
+V3 保留前四个 BM25 结果，检查同公司、同报告、同一已识别章节中的直接相邻片段。按去重后的非停用查询词覆盖数选取一个候选。至少命中两个词且超过第五名时才替换，原结果不足五个时允许补入一个。补选片段以 `neighbor_of` 记录来源。论文中的 Norfolk Southern 第 04 题由运量片段 5288 补入收入片段 5287。
 
-所有版本使用相同的模型、工具调用预算、
+历史三种版本使用相同的模型、工具调用预算、
 系统提示词和独立评分配置。
 
 ## 11. 结果保存
@@ -359,23 +380,14 @@ check_时间戳.json
 score_时间戳.json
 ```
 
-历史实验材料按照运行名称整理在 results 目录。
+最新与历史实验材料均在报告仓库的 `tasks/extension/results/`，插图在 `tasks/extension/figures/`，正文在 `tasks/extension/report.tex`。独立代码包不重复收录上述内容。
 
-详见 [实验记录说明](results/README.md)。
-
-## 12. 实验图片
-
-- [Agent系统架构](figures/01_agent_workflow.pdf)
-- [相邻片段检索实例](figures/02_neighbor_evidence.pdf)
-- [训练集逐题开销比较](figures/03_train_comparison.pdf)
-- [测试集工具调用记录](figures/04_test_tools.pdf)
-
-## 13. 实验说明
+## 12. 实验说明
 
 训练集用于开发、错误分析与方案选择。
 模型参数未经额外训练。
 
-最终采用V3完成正式测试。
+历史实验采用 V3 完成正式测试。本次 OpenRouter 仅运行训练集。
 测试集参考答案与评分反馈未用于方法设计或优化。
 
 由于模型服务、推理配置和网络状态可能发生变化，
